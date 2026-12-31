@@ -24,7 +24,12 @@
     "totalScore": "Jami ball",
     "subjectsDone": "Tugallangan fanlar",
     "currentStreak": "Joriy streak",
-    "learner": "O'quvchi"
+    "learner": "O'quvchi",
+    "subjectCount": "6 ta fan",
+    "languageCount": "3 ta til",
+    "taskADay": "1 kunlik vazifa",
+    "weeklyActivity": "Haftalik faollik",
+    "backendUnavailable": "Serverga ulanilmoqda — demo ma'lumotlar ko'rsatilmoqda"
   },
   "nav": {
     "test": "Test",
@@ -54,20 +59,20 @@
     "resultTitle": "Sizning natijangiz",
     "scoreLabel": "Bahoy",
     "of": "3-dan",
-    "registeredUsers": "Ro'yxatdan o'tgan o'quvchilar",
-    "examsPassed": "O'tgan imtihonlar",
+    "registeredUsers": "O'quvchilar",
+    "examsPassed": "Imtihonlar",
     "avgScore": "O'rtacha baho",
-    "subjectsCovered": "Qamrolda fanlar",
+    "subjectsCovered": "Fanlar",
     "registerLink": "Hali ro'yxatdan o'tmagansizmi?",
     "registerCta": "Hisob yaratish",
-    "goToTest": "To'liq testga o'tish",
+    "goToTest": "To'liq testga o'ting",
     "keyboard": "1-4 tugmalari va Enter"
   },
   "stats": {
-    "registeredStudents": "Ro'yxatdan o'tgan o'quvchilar",
-    "examsPassed": "O'tgan imtihonlar",
+    "registeredStudents": "O'quvchilar",
+    "examsPassed": "Imtihonlar",
     "averageScore": "O'rtacha baho",
-    "subjectsCovered": "Qamrolda fanlar"
+    "subjectsCovered": "Fanlar"
   },
   "howItWorks": {
     "title": "Qanday ishlaydi",
@@ -134,7 +139,7 @@
     "a2": "Matematika, Fizika, Kimyo, Biologiya, Ingliz tili va Tarix — barchasi rasmiy dasturga muvofiq.",
     "q3": "Mustaqil bepulmi?",
     "a3": "Siz bepul tez testdan boshlashingiz mumkin. To'liq vaziyalar va analitika uchun hisob kerak.",
-    "q4": "Tarakkizgizni kuzatib bera olamanmi?",
+    "q4": "Mening tarakkimni kuzatib bera olamanmi?",
     "a4": "Ha. Sizning panelizgizda streaklar, balllar va fanlar bo'yicha mahorat ko'rsatiladi.",
     "q5": "Izohlar bormi?",
     "a5": "Har bir savol uchun javob berganingizdan keyin tezkor izoh beriladi.",
@@ -145,7 +150,7 @@
   },
   "ctaBanner": {
     "title": "Boshlanishga tayyormisiz?",
-    "subtitle": "Mustaqil bilan Milliy sertifikatga tayyorlanayotgan minglab o'quvchiga qo'shiling.",
+    "subtitle": "Mustaqil bilan Milliy sertifikatga tayyorlanayotgan o'quvchilarga qo'shiling.",
     "cta": "Bepul ro'yxatdan o'ting"
   },
   "login": {
@@ -195,7 +200,7 @@
     "subtitle": "Mashqni boshlash uchun fan tanlang.",
     "topics": "mavzu",
     "questions": "savol",
-    "start": "Mashqni boshlash"
+    "start": "Mashqni boshlang"
   },
   "progress": {
     "eyebrow": "Tarakqi",

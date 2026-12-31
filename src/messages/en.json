@@ -24,7 +24,12 @@
     "totalScore": "Total score",
     "subjectsDone": "Subjects completed",
     "currentStreak": "Current streak",
-    "learner": "Learner"
+    "learner": "Learner",
+    "subjectCount": "6 subjects",
+    "languageCount": "3 languages",
+    "taskADay": "1 task / day",
+    "weeklyActivity": "Weekly activity",
+    "backendUnavailable": "Backend unreachable — showing demo preview"
   },
   "nav": {
     "test": "Test",
@@ -54,20 +59,20 @@
     "resultTitle": "Your result",
     "scoreLabel": "Score",
     "of": "of 3",
-    "registeredUsers": "Registered students",
-    "examsPassed": "Exams passed",
+    "registeredUsers": "Students",
+    "examsPassed": "Exams",
     "avgScore": "Avg. score",
-    "subjectsCovered": "Subjects covered",
+    "subjectsCovered": "Subjects",
     "registerLink": "Not registered yet?",
     "registerCta": "Create account",
     "goToTest": "Go to full test",
     "keyboard": "Keys 1–4 and Enter"
   },
   "stats": {
-    "registeredStudents": "Registered students",
-    "examsPassed": "Exams passed",
-    "averageScore": "Average score",
-    "subjectsCovered": "Subjects covered"
+    "registeredStudents": "Students",
+    "examsPassed": "Exams",
+    "averageScore": "Avg. score",
+    "subjectsCovered": "Subjects"
   },
   "howItWorks": {
     "title": "How it works",
@@ -145,7 +150,7 @@
   },
   "ctaBanner": {
     "title": "Ready to start?",
-    "subtitle": "Join thousands of students preparing for Milliy sertifikat with Mustaqil.",
+    "subtitle": "Join students preparing for Milliy sertifikat with Mustaqil.",
     "cta": "Register free"
   },
   "login": {

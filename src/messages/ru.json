@@ -24,7 +24,12 @@
     "totalScore": "Общий балл",
     "subjectsDone": "Завершено предметов",
     "currentStreak": "Текущая серия",
-    "learner": "Ученик"
+    "learner": "Ученик",
+    "subjectCount": "6 предметов",
+    "languageCount": "3 языка",
+    "taskADay": "1 задача / день",
+    "weeklyActivity": "Еженедельная активность",
+    "backendUnavailable": "Бэкенд недоступен — показан демо-превью"
   },
   "nav": {
     "test": "Тест",
@@ -54,20 +59,20 @@
     "resultTitle": "Ваш результат",
     "scoreLabel": "Оценка",
     "of": "из 3",
-    "registeredUsers": "Зарегистрировано студентов",
-    "examsPassed": "Пройдено экзаменов",
+    "registeredUsers": "Студентов",
+    "examsPassed": "Экзаменов",
     "avgScore": "Средний балл",
-    "subjectsCovered": "Охвачено предметов",
+    "subjectsCovered": "Предметов",
     "registerLink": "Еще не зарегистрированы?",
     "registerCta": "Создать аккаунт",
     "goToTest": "Перейти к полному тесту",
     "keyboard": "Клавиши 1–4 и Enter"
   },
   "stats": {
-    "registeredStudents": "Зарегистрировано студентов",
-    "examsPassed": "Пройдено экзаменов",
+    "registeredStudents": "Студентов",
+    "examsPassed": "Экзаменов",
     "averageScore": "Средний балл",
-    "subjectsCovered": "Охвачено предметов"
+    "subjectsCovered": "Предметов"
   },
   "howItWorks": {
     "title": "Как это работает",
@@ -145,7 +150,7 @@
   },
   "ctaBanner": {
     "title": "Готовы начать?",
-    "subtitle": "Присоединяйтесь к тысячам студентов, готовящихся к Миллий сертификату с Mustaqil.",
+    "subtitle": "Присоединяйтесь к студентам, готовящимся к Миллий сертификату с Mustaqil.",
     "cta": "Зарегистрироваться бесплатно"
   },
   "login": {
