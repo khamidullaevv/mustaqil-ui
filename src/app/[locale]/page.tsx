@@ -13,6 +13,8 @@ import { SubjectsCarousel } from "@/components/landing/SubjectsCarousel";
 import { Faq } from "@/components/landing/Faq";
 import { CtaBanner } from "@/components/landing/CtaBanner";
 
+export const instant = false;
+
 export default async function LandingPage({
   params,
 }: {

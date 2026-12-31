@@ -42,7 +42,7 @@ export function Features() {
           </div>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {features.map((f, i) => (
+          {features.map((f) => (
             <motion.div
               key={f.titleKey}
               whileHover={{ y: -6 }}

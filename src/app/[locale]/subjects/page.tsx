@@ -4,8 +4,6 @@ import { locales, type Locale } from "@/i18n";
 import Link from "next/link";
 import { SectionHeader } from "@/components/landing/SectionHeader";
 import { StudyBackdrop } from "@/components/StudyBackdrop";
-import { api } from "@/lib/api";
-import { MOCK_SUBJECTS } from "@/lib/mock-data";
 
 export default async function SubjectsPage({
   params,
@@ -20,12 +18,12 @@ export default async function SubjectsPage({
   const app = await getTranslations({ locale, namespace: "app" });
 
   const items = [
-    { title: "Mathematics", topics: "124 topics", questions: "1,840 questions", icon: "∑" },
-    { title: "Physics", topics: "98 topics", questions: "1,120 questions", icon: "⚛" },
-    { title: "Chemistry", topics: "86 topics", questions: "940 questions", icon: "⚗" },
-    { title: "Biology", topics: "112 topics", questions: "1,300 questions", icon: "🌿" },
-    { title: "English", topics: "74 topics", questions: "620 questions", icon: "A" },
-    { title: "History", topics: "68 topics", questions: "780 questions", icon: "🏛" },
+    { title: "Mathematics", topics: 124, questions: 1840, icon: "∑" },
+    { title: "Physics", topics: 98, questions: 1120, icon: "⚛" },
+    { title: "Chemistry", topics: 86, questions: 940, icon: "⚗" },
+    { title: "Biology", topics: 112, questions: 1300, icon: "🌿" },
+    { title: "English", topics: 74, questions: 620, icon: "A" },
+    { title: "History", topics: 68, questions: 780, icon: "🏛" },
   ];
 
   return (
@@ -48,8 +46,12 @@ export default async function SubjectsPage({
                 {item.icon}
               </div>
               <h3 className="text-sm font-bold text-foreground">{item.title}</h3>
-              <p className="mt-1 text-xs text-muted-foreground">{item.topics}</p>
-              <p className="mt-0.5 text-[10px] font-mono text-muted-foreground">{item.questions}</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {item.topics} {t("subjects.topics")}
+              </p>
+              <p className="mt-0.5 text-[10px] font-mono text-muted-foreground">
+                {item.questions} {t("subjects.questions")}
+              </p>
               <div className="mt-4 flex items-center gap-1 text-xs">
                 <span className="font-mono text-accent">→</span>
                 <span className="text-muted-foreground">{t("start")}</span>

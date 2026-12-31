@@ -27,8 +27,8 @@ export default function RegisterPage() {
       return;
     }
     if (!data.name || !data.email || !data.password) {
-      setError("Please fill all fields.");
-      toast.error("Please fill all fields.");
+      setError(t("app.fillAllFields"));
+      toast.error(t("app.fillAllFields"));
       return;
     }
     setLoading(true);

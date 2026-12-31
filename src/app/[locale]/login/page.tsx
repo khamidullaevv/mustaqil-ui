@@ -29,7 +29,7 @@ export default function LoginPage() {
     }
     setLoading(true);
     try {
-      const res = await api.login(email, password);
+      await api.login(email, password);
       toast.success(t("notifications.loginSuccess"));
       router.push("/dashboard");
     } catch {
@@ -97,7 +97,7 @@ export default function LoginPage() {
           </p>
         </form>
         <p className="mt-8 text-xs text-muted-foreground text-center">
-          {t("app.back")} <Link href="/" className="text-accent font-medium hover:underline">Home</Link>
+          {t("app.back")} <Link href="/" className="text-accent font-medium hover:underline">{t("app.home")}</Link>
         </p>
       </div>
     </section>

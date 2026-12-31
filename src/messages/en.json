@@ -13,6 +13,8 @@
     "theme": "Theme",
     "language": "Language",
     "back": "Back",
+    "home": "Home",
+    "fillAllFields": "Please fill all fields.",
     "continue": "Continue",
     "submit": "Submit",
     "cancel": "Cancel",

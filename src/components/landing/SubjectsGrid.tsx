@@ -5,12 +5,12 @@ import { useT } from "@/components/useT";
 import { ArrowRight } from "lucide-react";
 
 const subjects = [
-  { num: "01", title: "Mathematics", topics: "124 topics", color: "bg-blue-50 text-blue-600 border-blue-100" },
-  { num: "02", title: "Physics", topics: "98 topics", color: "bg-indigo-50 text-indigo-600 border-indigo-100" },
-  { num: "03", title: "Chemistry", topics: "86 topics", color: "bg-emerald-50 text-emerald-600 border-emerald-100" },
-  { num: "04", title: "Biology", topics: "112 topics", color: "bg-green-50 text-green-600 border-green-100" },
-  { num: "05", title: "English", topics: "74 topics", color: "bg-purple-50 text-purple-600 border-purple-100" },
-  { num: "06", title: "History", topics: "68 topics", color: "bg-orange-50 text-orange-600 border-orange-100" },
+  { num: "01", title: "Mathematics", topics: 124, color: "bg-blue-50 text-blue-600 border-blue-100" },
+  { num: "02", title: "Physics", topics: 98, color: "bg-indigo-50 text-indigo-600 border-indigo-100" },
+  { num: "03", title: "Chemistry", topics: 86, color: "bg-emerald-50 text-emerald-600 border-emerald-100" },
+  { num: "04", title: "Biology", topics: 112, color: "bg-green-50 text-green-600 border-green-100" },
+  { num: "05", title: "English", topics: 74, color: "bg-purple-50 text-purple-600 border-purple-100" },
+  { num: "06", title: "History", topics: 68, color: "bg-orange-50 text-orange-600 border-orange-100" },
 ];
 
 export function SubjectsGrid() {
@@ -47,7 +47,9 @@ export function SubjectsGrid() {
               <h3 className="text-sm font-bold text-foreground group-hover:text-accent transition-colors">
                 {s.title}
               </h3>
-              <p className="mt-1 text-xs text-muted-foreground">{s.topics}</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {s.topics} {t("subjectsGrid.topics")}
+              </p>
               <div className="mt-4 flex items-center gap-1 text-xs">
                 <ArrowRight className="w-3 h-3 text-muted-foreground group-hover:text-accent transition-colors" />
                 <span className="font-mono text-muted-foreground group-hover:text-accent transition-colors">Open subject</span>

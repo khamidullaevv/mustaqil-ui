@@ -6,14 +6,11 @@ import { useTheme } from "@/components/ThemeProvider";
 
 export function Preloader() {
   const { mounted } = useTheme();
-  const [show, setShow] = useState(true);
   const prefersReducedMotion = useReducedMotion();
+  const [show, setShow] = useState(!prefersReducedMotion);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setShow(false);
-      return;
-    }
+    if (prefersReducedMotion) return;
     const timer = setTimeout(() => setShow(false), 1000);
     return () => clearTimeout(timer);
   }, [prefersReducedMotion]);

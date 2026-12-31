@@ -107,6 +107,7 @@ export function ProductPreview() {
                   <button
                     key={tab.id}
                     onClick={() => setActive(tab.id)}
+                    aria-pressed={isActive}
                     className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-200 ${
                       isActive
                         ? "border-accent bg-accent/5 text-accent shadow-sm"

@@ -7,7 +7,6 @@ import { useT } from "@/components/useT";
 import {
   AnimatePresence,
   motion,
-  useReducedMotion,
 } from "framer-motion";
 import { Sun, Moon, Globe, Menu, X } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
@@ -32,7 +31,6 @@ export function Header() {
   const { theme, toggleTheme } = useTheme();
   const router = useRouter();
   const pathname = usePathname();
-  const prefersReducedMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
 
@@ -60,7 +58,7 @@ export function Header() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-6">
-            <AnimatePresence mode="wait">
+            <AnimatePresence>
               {links.map((link) => {
                 const active = isActive(link.href);
                 return (
@@ -114,7 +112,7 @@ export function Header() {
                     initial={{ opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
-                    className="absolute z-30 mt-1.5 left-1/2 -translate-x-1/2 w-20 rounded-xl border border-border bg-card shadow-lg p-1 text-left"
+                    className="absolute z-30 mt-1.5 right-0 w-20 rounded-xl border border-border bg-card shadow-lg p-1 text-left"
                   >
                     {langs.map((lang) => (
                       <button
@@ -132,32 +130,39 @@ export function Header() {
                 )}
               </AnimatePresence>
             </div>
-            <Link href="/login">
-              <Button variant="ghost" size="sm" className="px-3">
-                {t("app.login")}
-              </Button>
-            </Link>
-            <Link href="/register">
-              <Button variant="accent" size="sm" className="px-4">
-                {t("app.register")}
-              </Button>
-            </Link>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="px-3"
+              onClick={() => router.push("/login")}
+            >
+              {t("app.login")}
+            </Button>
+            <Button
+              variant="accent"
+              size="sm"
+              className="px-4"
+              onClick={() => router.push("/register")}
+            >
+              {t("app.register")}
+            </Button>
           </div>
         </div>
       </div>
 
       {menuOpen && (
-        <AnimatePresence mode="wait">
+        <AnimatePresence>
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             className="fixed inset-0 z-50 flex flex-col"
           >
-            <div className="absolute inset-0 bg-background/95 backdrop-blur-sm" />
+            <div className="absolute inset-0 bg-background/95" />
             <div className="relative z-10 flex flex-col px-6 pt-16 pb-10 sm:px-8 lg:max-w-lg lg:mx-auto">
               <button
                 onClick={() => setMenuOpen(false)}
+                aria-label={t("app.close")}
                 className="absolute right-6 top-6 p-2 text-muted-foreground hover:text-accent"
               >
                 <X className="w-5 h-5" />

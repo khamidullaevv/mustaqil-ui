@@ -20,6 +20,8 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
+export const instant = false;
+
 export default async function LocaleLayout({
   children,
   params,

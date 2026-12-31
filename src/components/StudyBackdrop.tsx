@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useScroll, useTransform, useReducedMotion, motion } from "framer-motion";
+import { useTheme } from "@/components/ThemeProvider";
 
 export function StudyBackdrop() {
+  const { theme } = useTheme();
   const { scrollY } = useScroll();
   const prefersReducedMotion = useReducedMotion();
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
@@ -11,16 +13,18 @@ export function StudyBackdrop() {
   const wy = useTransform(scrollY, [0, 2000], [-20, 20]);
 
   useEffect(() => {
+    let ticking = false;
     const onMove = (e: MouseEvent) => {
-      setCursor({ x: e.clientX, y: e.clientY });
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        setCursor({ x: e.clientX, y: e.clientY });
+        ticking = false;
+      });
     };
     window.addEventListener("mousemove", onMove);
     return () => window.removeEventListener("mousemove", onMove);
   }, []);
-
-  const dark =
-    typeof document !== "undefined" &&
-    document.documentElement.classList.contains("dark");
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
@@ -39,8 +43,8 @@ export function StudyBackdrop() {
       >
         <defs>
           <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor={dark ? "#FF5A36" : "#FF4D2E"} stopOpacity={0.4} />
-            <stop offset="100%" stopColor={dark ? "#FF5A36" : "#FF4D2E"} stopOpacity={0.05} />
+            <stop offset="0%" stopColor="var(--accent)" stopOpacity={0.4} />
+            <stop offset="100%" stopColor="var(--accent)" stopOpacity={0.05} />
           </linearGradient>
         </defs>
         <path
@@ -82,7 +86,7 @@ export function StudyBackdrop() {
       <motion.div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[120px] font-black select-none"
         style={{
-          color: dark ? "rgba(255, 255, 255, 0.02)" : "rgba(11, 11, 11, 0.02)",
+          color: theme === "dark" ? "rgba(255, 255, 255, 0.02)" : "rgba(11, 11, 11, 0.02)",
           whiteSpace: "nowrap",
           fontFamily: "var(--font-mono)",
           ...(prefersReducedMotion ? {} : { x: wx, y: wy }),

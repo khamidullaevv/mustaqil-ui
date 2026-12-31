@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useT } from "@/components/useT";
 import { ArrowRight } from "lucide-react";
@@ -13,16 +13,25 @@ export function CtaBanner() {
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
   const bannerRef = useRef<HTMLDivElement>(null);
 
-  return (
-    <section
-      className="relative z-10 py-20 overflow-hidden"
-      ref={bannerRef}
-      onMouseMove={(e) => {
-        if (prefersReducedMotion || !bannerRef.current) return;
-        const rect = bannerRef.current.getBoundingClientRect();
+  useEffect(() => {
+    if (prefersReducedMotion || !bannerRef.current) return;
+    let ticking = false;
+    const onMove = (e: MouseEvent) => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const rect = bannerRef.current!.getBoundingClientRect();
         setCursor({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-      }}
-    >
+        ticking = false;
+      });
+    };
+    const el = bannerRef.current;
+    el.addEventListener("mousemove", onMove);
+    return () => el.removeEventListener("mousemove", onMove);
+  }, [prefersReducedMotion]);
+
+  return (
+    <section className="relative z-10 py-20 overflow-hidden" ref={bannerRef}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-[32px] border border-border bg-accent/5 p-8 md:p-12 overflow-hidden">
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -70,8 +79,13 @@ export function CtaBanner() {
               <p className="mt-3 text-sm text-muted-foreground">{t("ctaBanner.subtitle")}</p>
             </div>
             <div className="flex items-center gap-4">
-              <button className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:text-accent hover:border-accent transition-colors">
-                <span className="text-accent">🎯</span>
+              <button
+                aria-label="Target"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:text-accent hover:border-accent transition-colors"
+              >
+                <span className="text-accent" aria-hidden="true">
+                  🎯
+                </span>
               </button>
               <button
                 className="relative flex h-11 items-center justify-center gap-2 rounded-full bg-accent text-accent-foreground px-6 font-medium shadow-[0_0_20px_rgba(255,77,46,0.4)] hover:scale-[1.02] active:scale-[0.96] transition-transform overflow-hidden"

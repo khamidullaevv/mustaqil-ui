@@ -9,17 +9,12 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/Reveal";
 import { QuickTest } from "./QuickTest";
 
-function MagneticButton({
-  children,
-  className,
-  onDrag: _onDrag,
-  onDragStart: _onDragStart,
-  onDragEnd: _onDragEnd,
-  onAnimationStart: _onAnimationStart,
-  onAnimationEnd: _onAnimationEnd,
-  onAnimationIteration: _onAnimationIteration,
-  ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & { children: React.ReactNode }) {
+type MagneticButtonProps = Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart" | "onAnimationEnd" | "onAnimationIteration"
+> & { children: React.ReactNode };
+
+function MagneticButton({ children, className, ...props }: MagneticButtonProps) {
   const ref = useRef<HTMLButtonElement>(null);
   const [x, setX] = useState(0);
   const [y, setY] = useState(0);

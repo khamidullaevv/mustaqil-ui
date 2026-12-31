@@ -8,10 +8,6 @@ import { useAppToast } from "@/components/ui/Toaster";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/landing/SectionHeader";
 import { Check, ArrowRight, AlertCircle } from "lucide-react";
-import { api } from "@/lib/api";
-import { MOCK_QUESTIONS } from "@/lib/mock-data";
-
-const SUBJECT_KEYS = Object.keys(MOCK_QUESTIONS);
 
 const QUESTIONS = [
   {

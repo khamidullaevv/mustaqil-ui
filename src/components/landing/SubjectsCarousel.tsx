@@ -6,21 +6,18 @@ import { useT } from "@/components/useT";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const subjects = [
-  { id: "math", title: "Mathematics", topics: "124 topics", questions: "1,840 questions" },
-  { id: "physics", title: "Physics", topics: "98 topics", questions: "1,120 questions" },
-  { id: "chemistry", title: "Chemistry", topics: "86 topics", questions: "940 questions" },
-  { id: "biology", title: "Biology", topics: "112 topics", questions: "1,300 questions" },
-  { id: "english", title: "English", topics: "74 topics", questions: "620 questions" },
-  { id: "history", title: "History", topics: "68 topics", questions: "780 questions" },
+  { id: "math", title: "Mathematics", topics: 124, questions: 1840 },
+  { id: "physics", title: "Physics", topics: 98, questions: 1120 },
+  { id: "chemistry", title: "Chemistry", topics: 86, questions: 940 },
+  { id: "biology", title: "Biology", topics: 112, questions: 1300 },
+  { id: "english", title: "English", topics: 74, questions: 620 },
+  { id: "history", title: "History", topics: 68, questions: 780 },
 ];
 
 export function SubjectsCarousel() {
   const t = useT();
   const [active, setActive] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
-  const isDraggingRef = useRef(false);
-  const startXRef = useRef(0);
-  const startScrollRef = useRef(0);
 
   const goTo = useCallback((index: number) => {
     setActive(((index % subjects.length) + subjects.length) % subjects.length);
@@ -103,8 +100,12 @@ export function SubjectsCarousel() {
                     <span className="text-[11px] font-mono font-bold">{i + 1}</span>
                   </div>
                   <h3 className={`text-base font-bold ${i === active ? "text-foreground" : "text-muted-foreground"}`}>{s.title}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">{s.topics}</p>
-                  <p className="mt-0.5 text-[10px] font-mono text-muted-foreground">{s.questions}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {s.topics} {t("subjectsCarousel.topics")}
+                  </p>
+                  <p className="mt-0.5 text-[10px] font-mono text-muted-foreground">
+                    {s.questions} {t("subjectsCarousel.questions")}
+                  </p>
                 </motion.div>
               ))}
             </div>
