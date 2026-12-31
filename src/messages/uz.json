@@ -1,0 +1,238 @@
+{
+  "app": {
+    "appName": "Mustaqil",
+    "test": "Test",
+    "subjects": "Fanlar",
+    "howItWorks": "Qanday ishlaydi",
+    "faq": "Tezt-tez so'raladigan savollar",
+    "login": "Kirish",
+    "register": "Ro'yxatdan o'tish",
+    "dashboard": "Boshqaruv paneli",
+    "progress": "Taraqqi",
+    "leaderboard": "Reyting",
+    "theme": "Mavzu",
+    "language": "Til",
+    "back": "Ortga",
+    "continue": "Davom etish",
+    "submit": "Yuborish",
+    "cancel": "Bekor qilish",
+    "close": "Yopish",
+    "save": "Saqlash",
+    "loading": "Yuklanmoqda…",
+    "empty": "Ma'lumot mavjud emas",
+    "tryAgain": "Qayta urinib ko'ring",
+    "totalScore": "Jami ball",
+    "subjectsDone": "Tugallangan fanlar",
+    "currentStreak": "Joriy streak",
+    "learner": "O'quvchi"
+  },
+  "nav": {
+    "test": "Test",
+    "subjects": "Fanlar",
+    "howItWorks": "Qanday ishlaydi",
+    "faq": "Savol-javob",
+    "login": "Kirish",
+    "register": "Ro'yxatdan o'tish"
+  },
+  "hero": {
+    "eyebrow": "Milliy sertifikatga tayyarlanish",
+    "title": "Davlat imtihoniga ishonch bilan tayyorlaning",
+    "subtitle": "O'zbekistonning Milliy sertifikatiga interaktiv tayyarlanish. Haqiqatki vaziyalar, tez ish-chiqarish va eng yaxshi natija uchun aniq yo'l.",
+    "bullet1": "1200+ haqiqatki imtihon vaziyalari",
+    "bullet2": "Tez javob izohlari",
+    "bullet3": "Taraqqi analitikasi va streaklar",
+    "ctaPrimary": "Bepul testni boshlang",
+    "ctaSecondary": "Fanlarni ko'ring",
+    "quickTestTitle": "Tez test",
+    "quickTestSubtitle": "2 daqiqada o'zingizning darajangizni tekshiring"
+  },
+  "quickTest": {
+    "title": "Tez test",
+    "subtitle": "Fan tanlang va 3 ta savolga javob bering",
+    "chooseSubject": "Fan tanlang",
+    "question": "{{current}}-savol, 3-dan",
+    "resultTitle": "Sizning natijangiz",
+    "scoreLabel": "Bahoy",
+    "of": "3-dan",
+    "registeredUsers": "Ro'yxatdan o'tgan o'quvchilar",
+    "examsPassed": "O'tgan imtihonlar",
+    "avgScore": "O'rtacha baho",
+    "subjectsCovered": "Qamrolda fanlar",
+    "registerLink": "Hali ro'yxatdan o'tmagansizmi?",
+    "registerCta": "Hisob yaratish",
+    "goToTest": "To'liq testga o'tish",
+    "keyboard": "1-4 tugmalari va Enter"
+  },
+  "stats": {
+    "registeredStudents": "Ro'yxatdan o'tgan o'quvchilar",
+    "examsPassed": "O'tgan imtihonlar",
+    "averageScore": "O'rtacha baho",
+    "subjectsCovered": "Qamrolda fanlar"
+  },
+  "howItWorks": {
+    "title": "Qanday ishlaydi",
+    "step1": "Fan tanlang",
+    "step1Desc": "Milliy sertifikatning rasmiy dasturiga muvofiq 6 ta fondan birini tanlang.",
+    "step2": "Vaziyalarga yeeling",
+    "step2Desc": "Interaktiv savollar bilan ishlang va tezkor qoldirish va izohlarni oling.",
+    "step3": "Taraqqinizni kuzating",
+    "step3Desc": "Streaklar, analitika va reytingingizni kuzating."
+  },
+  "subjectsGrid": {
+    "title": "Fanlar",
+    "topics": "mavzu"
+  },
+  "productPreview": {
+    "title": "Platforma ichida",
+    "tabs": {
+      "task": "Vazifa",
+      "streak": "Streak",
+      "analytics": "Analitika",
+      "leaderboard": "Reyting"
+    },
+    "taskPlaceholder": "Vazifa oldindan ko'rinishi",
+    "streakPlaceholder": "Streak oldindan ko'rinishi",
+    "analyticsPlaceholder": "Analitika oldindan ko'rinishi",
+    "leaderboardPlaceholder": "Reyting oldindan ko'rinishi",
+    "correct": "To'g'ri",
+    "incorrect": "Noto'g'ri",
+    "streakDays": "kun davom etdi",
+    "points": "ball",
+    "rank": "O'rin"
+  },
+  "features": {
+    "title": "Nima uchun Mustaqil",
+    "f1Title": "Haqiqatki imtihon vaziyalari",
+    "f1Desc": "Milliy sertifikatning shakliga muvofiq savollar.",
+    "f2Title": "Tez ish-chiqarish",
+    "f2Desc": "Javob to'g'riligini va sababini avtomatik oling.",
+    "f3Title": "Streaklar va maqsadlar",
+    "f3Desc": "Streaklar va shaxsiy ball maqsadlari yordamida odatiy kunlik mashqlarni hosil qiling.",
+    "f4Title": "Reyting",
+    "f4Desc": "Tarakkizgizni hamkasblar bilan solishtiring va reytingda yuqoriga chiqing."
+  },
+  "leaderboardPreview": {
+    "title": "Reyting",
+    "subtitle": "Ushbu haftaning eng yaxshi o'quvchilari",
+    "rank": "O'rin",
+    "points": "Ball",
+    "streak": "Streak",
+    "viewLeaderboard": "Reytingga kirish"
+  },
+  "subjectsCarousel": {
+    "title": "Barcha fanlar",
+    "subtitle": "To'liq dasturdan bilish",
+    "topics": "mavzu",
+    "questions": "savol",
+    "viewSubject": "Fanni ochish"
+  },
+  "faq": {
+    "title": "Tezt-tez so'raladigan savollar",
+    "q1": "Milliy sertifikat nima?",
+    "a1": "Milliy sertifikat bu O'zbekistondagi bitiruvchilar uchun davlat imtihoni bo'lib,bashorat uchun kerakli asosiy fanlarni o'z ichiga oladi.",
+    "q2": "Qaysi fanlar mavjud?",
+    "a2": "Matematika, Fizika, Kimyo, Biologiya, Ingliz tili va Tarix — barchasi rasmiy dasturga muvofiq.",
+    "q3": "Mustaqil bepulmi?",
+    "a3": "Siz bepul tez testdan boshlashingiz mumkin. To'liq vaziyalar va analitika uchun hisob kerak.",
+    "q4": "Tarakkizgizni kuzatib bera olamanmi?",
+    "a4": "Ha. Sizning panelizgizda streaklar, balllar va fanlar bo'yicha mahorat ko'rsatiladi.",
+    "q5": "Izohlar bormi?",
+    "a5": "Har bir savol uchun javob berganingizdan keyin tezkor izoh beriladi.",
+    "q6": "Boshkalarga musobaqada ishtirok etishim mumkinmi?",
+    "a6": "Ha. Reyting o'quvchilarni balllar va haftalik faollik bo'yicha saralaydi.",
+    "q7": "Qorinqo mavzu qo'llab-quvvatlanadimi?",
+    "a7": "Ha. Och va quyosh mavzularini istalgan vaqtda sarlavhada o'tkazishingiz mumkin."
+  },
+  "ctaBanner": {
+    "title": "Boshlanishga tayyormisiz?",
+    "subtitle": "Mustaqil bilan Milliy sertifikatga tayyorlanayotgan minglab o'quvchiga qo'shiling.",
+    "cta": "Bepul ro'yxatdan o'ting"
+  },
+  "login": {
+    "title": "Kirish",
+    "subtitle": "Xush kelibsiz. Davom etish uchun tizimga kiring.",
+    "email": "Elektron pochta",
+    "emailPlaceholder": "ism@example.com",
+    "password": "Parol",
+    "passwordPlaceholder": "••••••••",
+    "cta": "Kirish",
+    "noAccount": "Hisobingiz yo'qmi?",
+    "registerLink": "Ro'yxatdan o'tish",
+    "invalidCredentials": "Noto'g'ri elektron pochta yoki parol."
+  },
+  "register": {
+    "title": "Ro'yxatdan o'tish",
+    "subtitle": "Hisob yarating va bugundan tayyorlanishni boshlang.",
+    "fullName": "Ism familiya",
+    "fullNamePlaceholder": "Ali Valiyev",
+    "email": "Elektron pochta",
+    "emailPlaceholder": "ism@example.com",
+    "password": "Parol",
+    "passwordPlaceholder": "••••••••",
+    "confirmPassword": "Parolni tasdiqlang",
+    "confirmPasswordPlaceholder": "••••••••",
+    "cta": "Hisob yaratish",
+    "hasAccount": "Hisobingiz bormi?",
+    "loginLink": "Kirish",
+    "passwordsDontMatch": "Parollar mos kelmadi.",
+    "emailExists": "Bu elektron pochta bilan hisob allaqachon mavjud."
+  },
+  "dashboard": {
+    "eyebrow": "Panel",
+    "title": "Sizning tarakkingiz",
+    "subtitle": "Ballaringiz, streaklaringiz va kelechek vaziyalaringizni kuzating.",
+    "totalScore": "Jami ball",
+    "subjectsDone": "Tugallangan fanlar",
+    "currentStreak": "Joriy streak",
+    "nextTask": "Keyingi vazifa",
+    "noTasks": "Kelechek vazifa mavjud emas",
+    "recentActivity": "Yangi faollik",
+    "noActivity": "Yangi faollik mavjud emas"
+  },
+  "subjects": {
+    "eyebrow": "Fanlar",
+    "title": "Barcha fanlar",
+    "subtitle": "Mashqni boshlash uchun fan tanlang.",
+    "topics": "mavzu",
+    "questions": "savol",
+    "start": "Mashqni boshlash"
+  },
+  "progress": {
+    "eyebrow": "Tarakqi",
+    "title": "Tarakqi analitikasi",
+    "subtitle": "Ballaringiz vaqt o'tishi bilan yaxshilanishini ko'ring.",
+    "noData": "Tarakqi ma'lumotlari mavjud emas",
+    "startPracticing": "Mashqni boshlang va shu yerda analitikaningizni ko'ring."
+  },
+  "leaderboard": {
+    "eyebrow": "Reyting",
+    "title": "Reyting",
+    "subtitle": "O'quvchilarni balllar va haftalik faollik bo'yicha saralang.",
+    "rank": "O'rin",
+    "learner": "O'quvchi",
+    "points": "Ball",
+    "streak": "Streak",
+    "noData": "Reyting ma'lumotlari mavjud emas"
+  },
+  "test": {
+    "eyebrow": "Test",
+    "title": "Amaliy test",
+    "subtitle": "Rasmijy dasturga muvofiq vaziyalarga yeeling.",
+    "question": "Savol",
+    "of": "dan",
+    "submit": "Javob bering",
+    "next": "Keyingi savol",
+    "finish": "Testni yakunlang",
+    "correct": "To'g'ri!",
+    "incorrect": "Noto'g'ri",
+    "explanation": "Izoh",
+    "testComplete": "Test yakunlandi",
+    "score": "Sizning natijangiz",
+    "review": "Javoblarni ko'rib chiqing"
+  },
+  "notifications": {
+    "welcome": "Xush kelibsiz, Mustaqil!",
+    "loginSuccess": "Muvaffaqiyatli kiritildi.",
+    "registerSuccess": "Hisob muvaffaqiyatli yaratildi."
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "app": {
+    "appName": "Mustaqil",
+    "test": "Test",
+    "subjects": "Subjects",
+    "howItWorks": "How it works",
+    "faq": "FAQ",
+    "login": "Login",
+    "register": "Register",
+    "dashboard": "Dashboard",
+    "progress": "Progress",
+    "leaderboard": "Leaderboard",
+    "theme": "Theme",
+    "language": "Language",
+    "back": "Back",
+    "continue": "Continue",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "loading": "Loading…",
+    "empty": "No data available",
+    "tryAgain": "Try again",
+    "totalScore": "Total score",
+    "subjectsDone": "Subjects completed",
+    "currentStreak": "Current streak",
+    "learner": "Learner"
+  },
+  "nav": {
+    "test": "Test",
+    "subjects": "Subjects",
+    "howItWorks": "How it works",
+    "faq": "FAQ",
+    "login": "Login",
+    "register": "Register"
+  },
+  "hero": {
+    "eyebrow": "Milliy sertifikatga tayyarlanish",
+    "title": "Master the state exam with confidence",
+    "subtitle": "Interactive prep for Uzbekistan's Milliy sertifikat. Real tasks, instant feedback, and a clear path to your best score.",
+    "bullet1": "1,200+ real exam tasks",
+    "bullet2": "Instant answer explanations",
+    "bullet3": "Progress analytics & streaks",
+    "ctaPrimary": "Start free test",
+    "ctaSecondary": "View subjects",
+    "quickTestTitle": "Quick test",
+    "quickTestSubtitle": "Check your level in 2 minutes"
+  },
+  "quickTest": {
+    "title": "Quick test",
+    "subtitle": "Pick a subject and answer 3 questions",
+    "chooseSubject": "Choose subject",
+    "question": "Question {{current}} of 3",
+    "resultTitle": "Your result",
+    "scoreLabel": "Score",
+    "of": "of 3",
+    "registeredUsers": "Registered students",
+    "examsPassed": "Exams passed",
+    "avgScore": "Avg. score",
+    "subjectsCovered": "Subjects covered",
+    "registerLink": "Not registered yet?",
+    "registerCta": "Create account",
+    "goToTest": "Go to full test",
+    "keyboard": "Keys 1–4 and Enter"
+  },
+  "stats": {
+    "registeredStudents": "Registered students",
+    "examsPassed": "Exams passed",
+    "averageScore": "Average score",
+    "subjectsCovered": "Subjects covered"
+  },
+  "howItWorks": {
+    "title": "How it works",
+    "step1": "Pick a subject",
+    "step1Desc": "Choose from 6 subjects aligned to the official Milliy sertifikat curriculum.",
+    "step2": "Solve tasks",
+    "step2Desc": "Work through interactive questions with instant feedback and explanations.",
+    "step3": "Track progress",
+    "step3Desc": "Watch your streaks, analytics, and rank grow on the leaderboard."
+  },
+  "subjectsGrid": {
+    "title": "Subjects",
+    "topics": "topics"
+  },
+  "productPreview": {
+    "title": "Inside the platform",
+    "tabs": {
+      "task": "Task",
+      "streak": "Streak",
+      "analytics": "Analytics",
+      "leaderboard": "Leaderboard"
+    },
+    "taskPlaceholder": "Task preview",
+    "streakPlaceholder": "Streak preview",
+    "analyticsPlaceholder": "Analytics preview",
+    "leaderboardPlaceholder": "Leaderboard preview",
+    "correct": "Correct",
+    "incorrect": "Incorrect",
+    "streakDays": "days streak",
+    "points": "points",
+    "rank": "Rank"
+  },
+  "features": {
+    "title": "Why Mustaqil",
+    "f1Title": "Real exam tasks",
+    "f1Desc": "Questions modeled on actual Milliy sertifikat formats.",
+    "f2Title": "Instant feedback",
+    "f2Desc": "See whether your answer is right and why, immediately.",
+    "f3Title": "Streaks & goals",
+    "f3Desc": "Build daily habits with streaks and personal score targets.",
+    "f4Title": "Leaderboard",
+    "f4Desc": "Compare progress with peers and climb the rankings."
+  },
+  "leaderboardPreview": {
+    "title": "Leaderboard",
+    "subtitle": "Top learners this week",
+    "rank": "Rank",
+    "points": "Points",
+    "streak": "Streak",
+    "viewLeaderboard": "View leaderboard"
+  },
+  "subjectsCarousel": {
+    "title": "All subjects",
+    "subtitle": "Explore the full curriculum",
+    "topics": "topics",
+    "questions": "questions",
+    "viewSubject": "Open subject"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "q1": "What is Milliy sertifikat?",
+    "a1": "Milliy sertifikat is the state certification exam for graduates in Uzbekistan, covering core subjects required for graduation.",
+    "q2": "Which subjects are available?",
+    "a2": "Mathematics, Physics, Chemistry, Biology, English, and History — all aligned to the official curriculum.",
+    "q3": "Is Mustaqil free to use?",
+    "a3": "You can start with a free quick test. Full access to tasks and analytics requires an account.",
+    "q4": "Can I track my progress?",
+    "a4": "Yes. Your dashboard shows streaks, scores, and subject mastery over time.",
+    "q5": "Are explanations provided?",
+    "a5": "Every question includes an instant explanation after you answer.",
+    "q6": "Can I compete with others?",
+    "a6": "Yes. The leaderboard ranks learners by points and weekly activity.",
+    "q7": "Do you support dark mode?",
+    "a7": "Yes. Switch between light and dark themes anytime from the header."
+  },
+  "ctaBanner": {
+    "title": "Ready to start?",
+    "subtitle": "Join thousands of students preparing for Milliy sertifikat with Mustaqil.",
+    "cta": "Register free"
+  },
+  "login": {
+    "title": "Login",
+    "subtitle": "Welcome back. Sign in to continue your prep.",
+    "email": "Email",
+    "emailPlaceholder": "name@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "••••••••",
+    "cta": "Login",
+    "noAccount": "Don't have an account?",
+    "registerLink": "Register",
+    "invalidCredentials": "Invalid email or password."
+  },
+  "register": {
+    "title": "Register",
+    "subtitle": "Create your account and start preparing today.",
+    "fullName": "Full name",
+    "fullNamePlaceholder": "John Doe",
+    "email": "Email",
+    "emailPlaceholder": "name@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "••••••••",
+    "confirmPassword": "Confirm password",
+    "confirmPasswordPlaceholder": "••••••••",
+    "cta": "Create account",
+    "hasAccount": "Already have an account?",
+    "loginLink": "Login",
+    "passwordsDontMatch": "Passwords do not match.",
+    "emailExists": "An account with this email already exists."
+  },
+  "dashboard": {
+    "eyebrow": "Dashboard",
+    "title": "Your progress",
+    "subtitle": "Track your scores, streaks, and upcoming tasks.",
+    "totalScore": "Total score",
+    "subjectsDone": "Subjects completed",
+    "currentStreak": "Current streak",
+    "nextTask": "Next task",
+    "noTasks": "No upcoming tasks",
+    "recentActivity": "Recent activity",
+    "noActivity": "No recent activity"
+  },
+  "subjects": {
+    "eyebrow": "Subjects",
+    "title": "All subjects",
+    "subtitle": "Choose a subject to start practicing.",
+    "topics": "topics",
+    "questions": "questions",
+    "start": "Start practicing"
+  },
+  "progress": {
+    "eyebrow": "Progress",
+    "title": "Progress analytics",
+    "subtitle": "See how your scores improve over time.",
+    "noData": "No progress data yet",
+    "startPracticing": "Start practicing to see your analytics here."
+  },
+  "leaderboard": {
+    "eyebrow": "Leaderboard",
+    "title": "Leaderboard",
+    "subtitle": "Rank learners by points and weekly activity.",
+    "rank": "Rank",
+    "learner": "Learner",
+    "points": "Points",
+    "streak": "Streak",
+    "noData": "No leaderboard data yet"
+  },
+  "test": {
+    "eyebrow": "Test",
+    "title": "Practice test",
+    "subtitle": "Solve tasks aligned to the official curriculum.",
+    "question": "Question",
+    "of": "of",
+    "submit": "Submit answer",
+    "next": "Next question",
+    "finish": "Finish test",
+    "correct": "Correct!",
+    "incorrect": "Incorrect",
+    "explanation": "Explanation",
+    "testComplete": "Test complete",
+    "score": "Your score",
+    "review": "Review answers"
+  },
+  "notifications": {
+    "welcome": "Welcome to Mustaqil!",
+    "loginSuccess": "Logged in successfully.",
+    "registerSuccess": "Account created successfully."
+  }
+}

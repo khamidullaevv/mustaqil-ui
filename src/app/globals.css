@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F7F6F2;
+  --foreground: #0B0B0B;
+  --card: #FFFFFF;
+  --card-foreground: #0B0B0B;
+  --muted-foreground: #66655F;
+  --accent: #FF4D2E;
+  --accent-foreground: #FFFFFF;
+  --border: rgba(11, 11, 11, 0.12);
+  --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: #0A0A0A;
+  --foreground: #F5F4F0;
+  --card: #121212;
+  --card-foreground: #F5F4F0;
+  --muted-foreground: #9A9890;
+  --accent: #FF5A36;
+  --accent-foreground: #FFFFFF;
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --radius: var(--radius);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid;
+  border-top-color: rgba(var(--border-rgb, 11, 11, 11), 0.12);
+}
+
+.dark hr {
+  border-top-color: rgba(var(--border-rgb-dark, 255, 255, 255), 0.12);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
