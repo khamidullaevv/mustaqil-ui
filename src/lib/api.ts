@@ -1,5 +1,3 @@
-import { Subject as BackendSubject } from "@/lib/mock-data";
-
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 class ApiError extends Error {
@@ -100,6 +98,12 @@ export interface ProgressResponse {
   overall_accuracy: number;
 }
 
+export interface AuthResponse {
+  token: string;
+  user_id: number;
+  username: string;
+}
+
 export const api = {
   health: () => fetchJson<{ status: string }>("/api/health/"),
 
@@ -132,13 +136,13 @@ export const api = {
     fetchJson<LeaderboardResponse>("/api/leaderboard/", token ? { token } : {}),
 
   register: (username: string, password: string, email?: string) =>
-    fetchJson<{ token: string; user_id: number; username: string }>("/api/auth/register/", {
+    fetchJson<AuthResponse>("/api/auth/register/", {
       method: "POST",
       body: JSON.stringify({ username, password, email: email || "" }),
     }),
 
   login: (username: string, password: string) =>
-    fetchJson<{ token: string; user_id: number; username: string }>("/api/auth/login/", {
+    fetchJson<AuthResponse>("/api/auth/login/", {
       method: "POST",
       body: JSON.stringify({ username, password }),
     }),
@@ -154,5 +158,32 @@ export const api = {
     };
   },
 };
+
+// Graceful fallback: try backend, fall back to mock data if unreachable
+let backendAvailable: boolean | null = null;
+
+async function checkBackend(): Promise<boolean> {
+  if (backendAvailable !== null) return backendAvailable;
+  try {
+    const res = await fetch(`${API_URL}/api/health/`, { signal: AbortSignal.timeout(3000) });
+    backendAvailable = res.ok;
+  } catch {
+    backendAvailable = false;
+  }
+  return backendAvailable;
+}
+
+export async function withFallback<T>(
+  backendCall: () => Promise<T>,
+  fallback: T
+): Promise<T> {
+  const ok = await checkBackend();
+  if (!ok) return fallback;
+  try {
+    return await backendCall();
+  } catch {
+    return fallback;
+  }
+}
 
 export { ApiError };

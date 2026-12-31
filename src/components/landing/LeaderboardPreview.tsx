@@ -20,6 +20,12 @@ function LeaderboardRow({ row, index }: { row: (typeof rows)[number]; index: num
   const prefersReducedMotion = useReducedMotion();
   const isFirst = row.rank === 1;
 
+  const avatarClasses = isFirst
+    ? "bg-accent text-accent-foreground"
+    : "bg-background text-foreground border border-border";
+  const nameClasses = isFirst ? "text-accent" : "text-foreground";
+  const rankClasses = isFirst ? "text-accent" : "text-muted-foreground";
+
   return (
     <motion.tr
       ref={ref}
@@ -30,17 +36,17 @@ function LeaderboardRow({ row, index }: { row: (typeof rows)[number]; index: num
       style={{ transform: isFirst ? "scale(1.02)" : undefined }}
     >
       <td className="px-6 py-4">
-        <span className={`text-sm font-mono font-bold ${isFirst ? "text-accent" : "text-muted-foreground"}`}>
+        <span className={`text-sm font-mono font-bold ${rankClasses}`}>
           #{row.rank}
         </span>
         {isFirst && <span className="ml-1 text-yellow-400">👑</span>}
       </td>
       <td className="px-6 py-4">
         <div className="flex items-center gap-2">
-          <div className={`h-7 w-7 rounded-full flex items-center justify-center text-[10px] font-bold ${isFirst ? "bg-accent text-accent-foreground" : "bg-background text-foreground border border-border"}`}>
+          <div className={`h-7 w-7 rounded-full flex items-center justify-center text-[10px] font-bold ${avatarClasses}`}>
             {row.name.charAt(0)}
           </div>
-          <span className={`text-sm font-medium ${isFirst ? "text-accent" : "text-foreground"}`}>
+          <span className={`text-sm font-medium ${nameClasses}`}>
             {row.name}
           </span>
         </div>

@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useT } from "@/components/useT";
 import Link from "next/link";
@@ -84,8 +84,8 @@ export function QuickTest() {
     }
   }, [answered, isLast]);
 
-  const handleKey = useCallback(
-    (e: React.KeyboardEvent) => {
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
       if (stage !== "question") return;
       if (e.key >= "1" && e.key <= "4") {
         handleSelect(Number(e.key) - 1);
@@ -93,9 +93,10 @@ export function QuickTest() {
       if (e.key === "Enter" && answered) {
         handleNext();
       }
-    },
-    [stage, answered, handleSelect, handleNext]
-  );
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [stage, answered, handleSelect, handleNext]);
 
   const restart = () => {
     setStage("subject");
@@ -107,7 +108,7 @@ export function QuickTest() {
   };
 
   return (
-    <section className="relative z-10 flex-1" onKeyDown={handleKey}>
+    <section className="relative z-10 flex-1" aria-live="polite">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4 order-first lg:order-last">
@@ -136,10 +137,10 @@ export function QuickTest() {
                             setSubject(s.id);
                             setStage("question");
                           }}
-                          className="flex flex-col items-center justify-center gap-2 p-3 rounded-xl border border-border bg-background text-sm font-medium text-foreground transition-all hover:border-accent hover:text-accent hover:shadow-sm hover:scale-[1.02]"
+                          className="flex flex-col items-center justify-center gap-2 p-3 min-w-0 rounded-xl border border-border bg-background text-sm font-medium text-foreground transition-all hover:border-accent hover:text-accent hover:shadow-sm"
                         >
                           {s.icon}
-                          <span className="leading-tight">{s.title}</span>
+                          <span className="leading-tight break-words">{s.title}</span>
                         </button>
                       ))}
                     </div>
@@ -168,7 +169,7 @@ export function QuickTest() {
                         const isCorrect = i === current.answer;
                         const isSelected = selected === i;
                         let cls =
-                          "flex items-center justify-between p-3 rounded-xl border text-sm text-foreground transition-colors";
+                          "flex items-center justify-between p-3 min-w-0 rounded-xl border text-sm text-foreground transition-colors";
                         if (answered) {
                           if (isCorrect) cls += " border-accent bg-accent/5 text-accent";
                           else if (isSelected) cls += " border-red-500/40 bg-red-500/5 text-red-600";
@@ -184,7 +185,7 @@ export function QuickTest() {
                             className={cls}
                             aria-pressed={isSelected || undefined}
                           >
-                            <span className="flex-1 text-left">{opt}</span>
+                            <span className="flex-1 text-left break-words">{opt}</span>
                             {answered && isCorrect && <Check className="w-4 h-4" />}
                             {answered && isSelected && !isCorrect && <ArrowRight className="w-4 h-4" />}
                           </button>
@@ -224,9 +225,9 @@ export function QuickTest() {
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
-          </Reveal>
-        </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

@@ -33,7 +33,7 @@ export function Footer() {
             ))}
           </nav>
           <p className="text-xs text-muted-foreground">
-            {t("appName")} &bull; Milliy sertifikatga tayyarlanish
+            Mustaqil &bull; Milliy sertifikatga tayyarlanish
           </p>
         </div>
       </div>

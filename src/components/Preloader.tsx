@@ -10,9 +10,13 @@ export function Preloader() {
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (prefersReducedMotion) {
+      setShow(false);
+      return;
+    }
     const timer = setTimeout(() => setShow(false), 1000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [prefersReducedMotion]);
 
   if (!mounted || prefersReducedMotion) {
     return null;
@@ -24,13 +28,15 @@ export function Preloader() {
         <motion.div
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.5 }}
           className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background"
         >
           <div className="flex items-center gap-2 mb-6">
-            <div className="h-5 w-5 rounded-full bg-accent text-accent-foreground text-[10px] font-mono font-bold flex items-center justify-center shadow-[0_0_12px_rgba(255,77,46,0.5)]">
-              M
+            <div className="relative w-6 h-6">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-accent-foreground text-[10px] font-mono font-bold shadow-[0_0_12px_rgba(255,77,46,0.5)]">
+                M
+              </div>
             </div>
             <motion.span
               className="text-xl font-bold tracking-tight"

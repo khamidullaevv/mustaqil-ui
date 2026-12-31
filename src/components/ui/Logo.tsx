@@ -13,12 +13,20 @@ export function Logo({ className }: { className?: string }) {
       className={["flex items-center gap-2", className].filter(Boolean).join(" ")}
     >
       <div className="relative w-7 h-7">
-        {/* Rising arc / spark */}
-        <motion.path
-          d="M 2.5 0.5 Q 2.5 -6 5 -4 Q 7.5 -2 7.5 0.5"
+        {/* Open book spine */}
+        <path
+          d="M 3.5 0.5 V 6"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        {/* Left page curve */}
+        <motion.path
+          d="M 3.5 0.5 Q 1.2 2 1.0 6 Q 2 5.5 3.5 5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
           strokeLinecap="round"
           pathLength={1}
           style={{ display: prefersReducedMotion ? "none" : undefined }}
@@ -31,11 +39,48 @@ export function Logo({ className }: { className?: string }) {
             ease: "easeInOut",
           }}
         />
+        {/* Right page curve */}
+        <motion.path
+          d="M 3.5 0.5 Q 5.8 2 6.0 6 Q 5 5.5 3.5 5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          pathLength={1}
+          style={{ display: prefersReducedMotion ? "none" : undefined }}
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{
+            repeat: Infinity,
+            repeatType: "reverse",
+            duration: 2.5,
+            ease: "easeInOut",
+            delay: 0.6,
+          }}
+        />
+        {/* Rising arc / spark */}
+        <motion.path
+          d="M 3.5 0.5 Q 3.5 -6 7 -4 Q 10.5 -2 10.5 0.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          pathLength={1}
+          style={{ display: prefersReducedMotion ? "none" : undefined }}
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{
+            repeat: Infinity,
+            repeatType: "reverse",
+            duration: 3,
+            ease: "easeInOut",
+          }}
+        />
         {/* Spark dot */}
         <motion.circle
-          cx="5"
+          cx="7"
           cy="-4"
-          r="1.2"
+          r="1.1"
           fill="currentColor"
           style={{ display: prefersReducedMotion ? "none" : undefined }}
           animate={{ y: [-4, -8, -4] }}
@@ -44,30 +89,6 @@ export function Logo({ className }: { className?: string }) {
             duration: 2,
             ease: "easeInOut",
           }}
-        />
-        {/* Book spine */}
-        <path
-          d="M 2.5 0.5 V 6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-        {/* Left page */}
-        <path
-          d="M 2.5 0.5 Q 0.2 2 0.5 6 Q 1 5.5 2.5 5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-        {/* Right page */}
-        <path
-          d="M 2.5 0.5 Q 4.8 2 4.5 6 Q 4 5.5 2.5 5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
         />
       </div>
       <span className="text-xl font-bold tracking-tight">Mustaqil</span>

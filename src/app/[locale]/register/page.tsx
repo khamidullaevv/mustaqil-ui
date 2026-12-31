@@ -8,6 +8,7 @@ import { useAppToast } from "@/components/ui/Toaster";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/landing/SectionHeader";
 import { Mail, Lock, User, AlertCircle } from "lucide-react";
+import { api } from "@/lib/api";
 
 export default function RegisterPage() {
   const t = useT();
@@ -31,10 +32,16 @@ export default function RegisterPage() {
       return;
     }
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 700));
-    setLoading(false);
-    toast.success(t("notifications.registerSuccess"));
-    router.push("/login");
+    try {
+      await api.register(data.name, data.password, data.email);
+      toast.success(t("notifications.registerSuccess"));
+      router.push("/login");
+    } catch {
+      setError(t("register.emailExists"));
+      toast.error(t("register.emailExists"));
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

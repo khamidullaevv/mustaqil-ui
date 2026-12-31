@@ -8,6 +8,7 @@ import { useAppToast } from "@/components/ui/Toaster";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/landing/SectionHeader";
 import { Mail, Lock, AlertCircle } from "lucide-react";
+import { api } from "@/lib/api";
 
 export default function LoginPage() {
   const t = useT();
@@ -27,9 +28,16 @@ export default function LoginPage() {
       return;
     }
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 700));
-    setLoading(false);
-    router.push(`/dashboard`);
+    try {
+      const res = await api.login(email, password);
+      toast.success(t("notifications.loginSuccess"));
+      router.push("/dashboard");
+    } catch {
+      setError(t("login.invalidCredentials"));
+      toast.error(t("login.invalidCredentials"));
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

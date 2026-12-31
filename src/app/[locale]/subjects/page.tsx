@@ -4,6 +4,8 @@ import { locales, type Locale } from "@/i18n";
 import Link from "next/link";
 import { SectionHeader } from "@/components/landing/SectionHeader";
 import { StudyBackdrop } from "@/components/StudyBackdrop";
+import { api } from "@/lib/api";
+import { MOCK_SUBJECTS } from "@/lib/mock-data";
 
 export default async function SubjectsPage({
   params,

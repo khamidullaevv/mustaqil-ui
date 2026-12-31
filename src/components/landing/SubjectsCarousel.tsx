@@ -18,6 +18,9 @@ export function SubjectsCarousel() {
   const t = useT();
   const [active, setActive] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const isDraggingRef = useRef(false);
+  const startXRef = useRef(0);
+  const startScrollRef = useRef(0);
 
   const goTo = useCallback((index: number) => {
     setActive(((index % subjects.length) + subjects.length) % subjects.length);
@@ -26,13 +29,12 @@ export function SubjectsCarousel() {
   const prev = useCallback(() => goTo(active - 1), [active, goTo]);
   const next = useCallback(() => goTo(active + 1), [active, goTo]);
 
-  // Throttled wheel handling on the carousel container
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
     let last = 0;
     const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) return; // only horizontal-ish? we use vertical wheel to switch
+      if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
       const now = Date.now();
       if (now - last < 250) return;
       last = now;
@@ -57,7 +59,6 @@ export function SubjectsCarousel() {
     <section
       className="relative z-10 py-20 overflow-x-hidden"
       ref={containerRef}
-      onWheel={undefined}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row gap-8 items-start lg:items-center justify-between mb-10">

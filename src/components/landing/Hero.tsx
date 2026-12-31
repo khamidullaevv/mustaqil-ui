@@ -9,8 +9,17 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/Reveal";
 import { QuickTest } from "./QuickTest";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function MagneticButton({ children, className, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, onAnimationEnd: _onAnimationEnd, onAnimationIteration: _onAnimationIteration, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { children: React.ReactNode }) {
+function MagneticButton({
+  children,
+  className,
+  onDrag: _onDrag,
+  onDragStart: _onDragStart,
+  onDragEnd: _onDragEnd,
+  onAnimationStart: _onAnimationStart,
+  onAnimationEnd: _onAnimationEnd,
+  onAnimationIteration: _onAnimationIteration,
+  ...props
+}: React.ButtonHTMLAttributes<HTMLButtonElement> & { children: React.ReactNode }) {
   const ref = useRef<HTMLButtonElement>(null);
   const [x, setX] = useState(0);
   const [y, setY] = useState(0);
@@ -88,7 +97,22 @@ export function Hero() {
             </div>
             <Reveal delay={0.06}>
               <motion.h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground leading-[1.1]">
-                {t("hero.title")}
+                <motion.span
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0, duration: 0.4 }}
+                >
+                  {t("hero.title").split(" ").map((word, i) => (
+                    <motion.span
+                      key={i}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.08, duration: 0.4 }}
+                    >
+                      {word}{i < t("hero.title").split(" ").length - 1 ? " " : ""}
+                    </motion.span>
+                  ))}
+                </motion.span>
               </motion.h1>
             </Reveal>
             <Reveal delay={0.12}>
