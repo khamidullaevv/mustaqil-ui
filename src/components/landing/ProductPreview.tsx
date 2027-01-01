@@ -88,7 +88,7 @@ export function ProductPreview() {
   const [active, setActive] = useState<string>("task");
 
   return (
-    <section className="relative z-10 py-20 border-y border-border bg-background">
+    <section className="relative z-10 py-20 border-y border-border bg-background/70">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row gap-8 items-start lg:items-center justify-between mb-12">
           <div>

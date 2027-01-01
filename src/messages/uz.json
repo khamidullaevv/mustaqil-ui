@@ -19,6 +19,7 @@
     "submit": "Yuborish",
     "cancel": "Bekor qilish",
     "close": "Yopish",
+    "menu": "Menyu",
     "save": "Saqlash",
     "loading": "Yuklanmoqda…",
     "empty": "Ma'lumot mavjud emas",
@@ -194,7 +195,10 @@
     "nextTask": "Keyingi vazifa",
     "noTasks": "Kelechek vazifa mavjud emas",
     "recentActivity": "Yangi faollik",
-    "noActivity": "Yangi faollik mavjud emas"
+    "noActivity": "Yangi faollik mavjud emas",
+    "accuracy": "Aniqlik",
+    "practice": "Mashq qiling",
+    "questionsAnswered": "savol yechildi"
   },
   "subjects": {
     "eyebrow": "Fanlar",
@@ -219,7 +223,9 @@
     "learner": "O'quvchi",
     "points": "Ball",
     "streak": "Streak",
-    "noData": "Reyting ma'lumotlari mavjud emas"
+    "noData": "Reyting ma'lumotlari mavjud emas",
+    "yourRank": "Sizning o'rningiz",
+    "demoNote": "Demo ko'rinish — jonli reytingni ko'rish uchun backendni ishga tushiring."
   },
   "test": {
     "eyebrow": "Test",

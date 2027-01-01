@@ -2,12 +2,13 @@
 
 import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useRouter, usePathname } from "next/navigation";
 import { useT } from "@/components/useT";
 import { Play } from "lucide-react";
-import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/Reveal";
 import { QuickTest } from "./QuickTest";
+import { localeFromPathname, withLocale } from "@/lib/locale-path";
 
 type MagneticButtonProps = Omit<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
@@ -55,6 +56,9 @@ function MagneticButton({ children, className, ...props }: MagneticButtonProps) 
 
 export function Hero() {
   const t = useT();
+  const router = useRouter();
+  const pathname = usePathname();
+  const locale = localeFromPathname(pathname);
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -128,15 +132,21 @@ export function Hero() {
               ))}
             </div>
             <div className="mt-10 flex flex-col sm:flex-row gap-4">
-              <MagneticButton className="w-full sm:w-auto" onClick={() => {}}>
+              <MagneticButton
+                className="w-full sm:w-auto"
+                onClick={() => router.push(withLocale(locale, "/test"))}
+              >
                 <Play className="w-4 h-4" />
                 {t("hero.ctaPrimary")}
               </MagneticButton>
-              <Link href="/subjects">
-                <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                  {t("hero.ctaSecondary")}
-                </Button>
-              </Link>
+              <Button
+                variant="outline"
+                size="lg"
+                className="w-full sm:w-auto"
+                onClick={() => router.push(withLocale(locale, "/subjects"))}
+              >
+                {t("hero.ctaSecondary")}
+              </Button>
             </div>
           </div>
           <div className="relative z-10">

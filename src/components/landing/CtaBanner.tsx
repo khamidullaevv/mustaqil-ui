@@ -2,13 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useRouter, usePathname } from "next/navigation";
 import { useT } from "@/components/useT";
 import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { localeFromPathname, withLocale } from "@/lib/locale-path";
 
 const symbols = ["%", "∫", "A+", "Σ", "π", "✓", "100%"];
 
 export function CtaBanner() {
   const t = useT();
+  const router = useRouter();
+  const pathname = usePathname();
+  const locale = localeFromPathname(pathname);
   const prefersReducedMotion = useReducedMotion();
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
   const bannerRef = useRef<HTMLDivElement>(null);
@@ -78,25 +84,22 @@ export function CtaBanner() {
               </h2>
               <p className="mt-3 text-sm text-muted-foreground">{t("ctaBanner.subtitle")}</p>
             </div>
-            <div className="flex items-center gap-4">
-              <button
-                aria-label="Target"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:text-accent hover:border-accent transition-colors"
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="hidden h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-accent sm:inline-flex"
               >
-                <span className="text-accent" aria-hidden="true">
-                  🎯
-                </span>
-              </button>
-              <button
-                className="relative flex h-11 items-center justify-center gap-2 rounded-full bg-accent text-accent-foreground px-6 font-medium shadow-[0_0_20px_rgba(255,77,46,0.4)] hover:scale-[1.02] active:scale-[0.96] transition-transform overflow-hidden"
-                onClick={() => {}}
+                🎯
+              </span>
+              <Button
+                variant="accent"
+                size="lg"
+                className="group shadow-[0_10px_30px_-8px_rgba(255,77,46,0.55)]"
+                onClick={() => router.push(withLocale(locale, "/register"))}
               >
-                <span className="relative z-10 flex items-center gap-1">
-                  {t("ctaBanner.cta")}
-                  <ArrowRight className="w-3 h-3" />
-                </span>
-                <span className="absolute inset-0 bg-accent/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </button>
+                {t("ctaBanner.cta")}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Button>
             </div>
           </div>
         </div>

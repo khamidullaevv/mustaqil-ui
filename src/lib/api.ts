@@ -1,5 +1,35 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
+const TOKEN_KEY = "mustaqil-token";
+
+/** Read the stored auth token (client only; safe during SSR). */
+export function getToken(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setToken(token: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(TOKEN_KEY, token);
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+export function clearToken(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    /* storage unavailable */
+  }
+}
+
 class ApiError extends Error {
   constructor(public status: number, message: string, public body?: unknown) {
     super(message);
@@ -16,7 +46,8 @@ async function fetchJson<T>(
     "Content-Type": "application/json",
     ...(rest.headers as Record<string, string> | undefined),
   };
-  if (token) headers["Authorization"] = `Token ${token}`;
+  const effectiveToken = token ?? getToken();
+  if (effectiveToken) headers["Authorization"] = `Token ${effectiveToken}`;
   const res = await fetch(`${API_URL}${path}`, {
     ...rest,
     headers,
@@ -147,6 +178,15 @@ export const api = {
       body: JSON.stringify({ username, password }),
     }),
 
+  me: (token?: string) =>
+    fetchJson<{
+      user_id: number;
+      username: string;
+      current_streak: number;
+      last_activity_date: string | null;
+      subscription_plan: string;
+    }>("/api/auth/me/", token ? { token } : {}),
+
   progress: (token: string) =>
     fetchJson<ProgressResponse>("/api/progress/", { token }).then((r) => r),
 
@@ -162,10 +202,18 @@ export const api = {
 // Graceful fallback: try backend, fall back to mock data if unreachable
 let backendAvailable: boolean | null = null;
 
+/** Cached backend reachability after a `withFallback` call (null = not checked). */
+export function getBackendStatus(): boolean | null {
+  return backendAvailable;
+}
+
 async function checkBackend(): Promise<boolean> {
   if (backendAvailable !== null) return backendAvailable;
   try {
-    const res = await fetch(`${API_URL}/api/health/`, { signal: AbortSignal.timeout(3000) });
+    const res = await fetch(`${API_URL}/api/health/`, {
+      signal: AbortSignal.timeout(2500),
+      cache: "no-store",
+    });
     backendAvailable = res.ok;
   } catch {
     backendAvailable = false;

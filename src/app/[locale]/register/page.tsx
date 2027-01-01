@@ -3,16 +3,19 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useT } from "@/components/useT";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useAppToast } from "@/components/ui/Toaster";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/landing/SectionHeader";
 import { Mail, Lock, User, AlertCircle } from "lucide-react";
-import { api } from "@/lib/api";
+import { api, setToken } from "@/lib/api";
+import { localeFromPathname, withLocale } from "@/lib/locale-path";
 
 export default function RegisterPage() {
   const t = useT();
   const router = useRouter();
+  const pathname = usePathname();
+  const locale = localeFromPathname(pathname);
   const toast = useAppToast();
   const [data, setData] = useState({ name: "", email: "", password: "", confirm: "" });
   const [error, setError] = useState("");
@@ -33,9 +36,10 @@ export default function RegisterPage() {
     }
     setLoading(true);
     try {
-      await api.register(data.name, data.password, data.email);
+      const res = await api.register(data.name, data.password, data.email);
+      setToken(res.token);
       toast.success(t("notifications.registerSuccess"));
-      router.push("/login");
+      router.push(withLocale(locale, "/dashboard"));
     } catch {
       setError(t("register.emailExists"));
       toast.error(t("register.emailExists"));
@@ -125,7 +129,10 @@ export default function RegisterPage() {
             {t("register.cta")}
           </Button>
           <p className="text-xs text-muted-foreground text-center">
-            {t("register.hasAccount")} <Link href="/login" className="text-accent font-medium hover:underline">{t("register.loginLink")}</Link>
+            {t("register.hasAccount")}{" "}
+            <Link href={withLocale(locale, "/login")} className="text-accent font-medium hover:underline">
+              {t("register.loginLink")}
+            </Link>
           </p>
         </form>
       </div>

@@ -19,6 +19,7 @@
     "submit": "Submit",
     "cancel": "Cancel",
     "close": "Close",
+    "menu": "Menu",
     "save": "Save",
     "loading": "Loading…",
     "empty": "No data available",
@@ -194,7 +195,10 @@
     "nextTask": "Next task",
     "noTasks": "No upcoming tasks",
     "recentActivity": "Recent activity",
-    "noActivity": "No recent activity"
+    "noActivity": "No recent activity",
+    "accuracy": "Accuracy",
+    "practice": "Practice now",
+    "questionsAnswered": "questions answered"
   },
   "subjects": {
     "eyebrow": "Subjects",
@@ -219,7 +223,9 @@
     "learner": "Learner",
     "points": "Points",
     "streak": "Streak",
-    "noData": "No leaderboard data yet"
+    "noData": "No leaderboard data yet",
+    "yourRank": "Your rank",
+    "demoNote": "Demo preview — start the backend to see the live ranking."
   },
   "test": {
     "eyebrow": "Test",

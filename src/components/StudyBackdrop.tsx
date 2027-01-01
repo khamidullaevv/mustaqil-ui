@@ -2,13 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useScroll, useTransform, useReducedMotion, motion } from "framer-motion";
-import { useTheme } from "@/components/ThemeProvider";
 
 export function StudyBackdrop() {
-  const { theme } = useTheme();
   const { scrollY } = useScroll();
   const prefersReducedMotion = useReducedMotion();
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
+  const [cursor, setCursor] = useState({ x: -9999, y: -9999 });
   const wx = useTransform(scrollY, [0, 2000], [-40, 40]);
   const wy = useTransform(scrollY, [0, 2000], [-20, 20]);
 
@@ -22,14 +20,14 @@ export function StudyBackdrop() {
         ticking = false;
       });
     };
-    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mousemove", onMove, { passive: true });
     return () => window.removeEventListener("mousemove", onMove);
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
       <div
-        className="inset-0 opacity-40"
+        className="absolute inset-0 opacity-40"
         style={{
           backgroundImage: `linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)`,
           backgroundSize: "28px 28px",
@@ -38,7 +36,7 @@ export function StudyBackdrop() {
       />
 
       <svg
-        className="inset-0 w-full h-full overflow-hidden"
+        className="absolute inset-0 h-full w-full overflow-hidden"
         style={{ display: prefersReducedMotion ? "none" : undefined }}
       >
         <defs>
@@ -86,7 +84,7 @@ export function StudyBackdrop() {
       <motion.div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[120px] font-black select-none"
         style={{
-          color: theme === "dark" ? "rgba(255, 255, 255, 0.02)" : "rgba(11, 11, 11, 0.02)",
+          color: "var(--watermark)",
           whiteSpace: "nowrap",
           fontFamily: "var(--font-mono)",
           ...(prefersReducedMotion ? {} : { x: wx, y: wy }),
@@ -95,12 +93,13 @@ export function StudyBackdrop() {
         MASTERY
       </motion.div>
 
-      <motion.div
-        className="absolute w-[600px] h-[600px] rounded-full bg-gradient-to-transparent from-accent/10 to-transparent blur-3xl"
+      <div
+        className="absolute left-0 top-0 h-[520px] w-[520px] rounded-full blur-3xl"
         style={{
           pointerEvents: "none",
+          background:
+            "radial-gradient(circle, var(--spotlight) 0%, transparent 65%)",
           transform: `translate(${cursor.x}px, ${cursor.y}px) translate(-50%, -50%)`,
-          transition: prefersReducedMotion ? "none" : "transform 0.15s ease-out",
         }}
       />
     </div>

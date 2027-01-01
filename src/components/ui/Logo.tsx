@@ -2,99 +2,100 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({
+  className,
+  withText = true,
+}: {
+  className?: string;
+  withText?: boolean;
+}) {
   const prefersReducedMotion = useReducedMotion();
+  const draw = prefersReducedMotion
+    ? undefined
+    : { initial: { pathLength: 0 }, animate: { pathLength: 1 } };
 
   return (
-    <motion.div
-      whileHover={{ rotate: 360, scale: 1.15 }}
-      whileTap={{ scale: 0.9 }}
-      transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 17 }}
-      className={["flex items-center gap-2", className].filter(Boolean).join(" ")}
+    <span
+      className={[
+        "inline-flex select-none items-center gap-2",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
-      <div className="relative w-7 h-7">
-        {/* Open book spine */}
-        <path
-          d="M 3.5 0.5 V 6"
+      <motion.span
+        className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center"
+        whileHover={prefersReducedMotion ? undefined : { rotate: 360, scale: 1.08 }}
+        whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+        transition={{ type: "spring", stiffness: 320, damping: 18 }}
+      >
+        <svg
+          width="30"
+          height="30"
+          viewBox="0 0 32 32"
           fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-        {/* Left page curve */}
-        <motion.path
-          d="M 3.5 0.5 Q 1.2 2 1.0 6 Q 2 5.5 3.5 5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          pathLength={1}
-          style={{ display: prefersReducedMotion ? "none" : undefined }}
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{
-            repeat: Infinity,
-            repeatType: "reverse",
-            duration: 2.5,
-            ease: "easeInOut",
-          }}
-        />
-        {/* Right page curve */}
-        <motion.path
-          d="M 3.5 0.5 Q 5.8 2 6.0 6 Q 5 5.5 3.5 5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          pathLength={1}
-          style={{ display: prefersReducedMotion ? "none" : undefined }}
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{
-            repeat: Infinity,
-            repeatType: "reverse",
-            duration: 2.5,
-            ease: "easeInOut",
-            delay: 0.6,
-          }}
-        />
-        {/* Rising arc / spark */}
-        <motion.path
-          d="M 3.5 0.5 Q 3.5 -6 7 -4 Q 10.5 -2 10.5 0.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          pathLength={1}
-          style={{ display: prefersReducedMotion ? "none" : undefined }}
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{
-            repeat: Infinity,
-            repeatType: "reverse",
-            duration: 3,
-            ease: "easeInOut",
-          }}
-        />
-        {/* Spark dot */}
-        <motion.circle
-          cx="7"
-          cy="-4"
-          r="1.1"
-          fill="currentColor"
-          style={{ display: prefersReducedMotion ? "none" : undefined }}
-          animate={{ y: [-4, -8, -4] }}
-          transition={{
-            repeat: Infinity,
-            duration: 2,
-            ease: "easeInOut",
-          }}
-        />
-      </div>
-      <span className="text-xl font-bold tracking-tight">Mustaqil</span>
-      <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-        prep
-      </span>
-    </motion.div>
+          aria-hidden="true"
+          className="text-accent"
+        >
+          {/* Open book — left page */}
+          <motion.path
+            d="M16 12 C12.6 10.1 8.6 10 5 11.4 V25.4 C8.6 24 12.6 24.1 16 26 Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            {...draw}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          />
+          {/* Open book — right page */}
+          <motion.path
+            d="M16 12 C19.4 10.1 23.4 10 27 11.4 V25.4 C23.4 24 19.4 24.1 16 26 Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            {...draw}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.12 }}
+          />
+          {/* Spine */}
+          <motion.path
+            d="M16 12 V26"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            {...draw}
+            transition={{ duration: 0.5, ease: "easeOut", delay: 0.24 }}
+          />
+          {/* Rising success arc */}
+          <motion.path
+            d="M7.5 8.5 C11.5 3.8 18.5 2.8 24 5.6"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            {...draw}
+            transition={{ duration: 0.85, ease: "easeOut", delay: 0.4 }}
+          />
+          {/* Spark at arc tip */}
+          <motion.path
+            d="M25.6 2.6 L26.5 4.7 L28.6 5.6 L26.5 6.5 L25.6 8.6 L24.7 6.5 L22.6 5.6 L24.7 4.7 Z"
+            fill="currentColor"
+            initial={prefersReducedMotion ? false : { scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 1.05, type: "spring", stiffness: 500, damping: 15 }}
+            style={{ transformOrigin: "25.6px 5.6px" }}
+          />
+        </svg>
+      </motion.span>
+      {withText && (
+        <span className="flex flex-col leading-none">
+          <span className="text-lg font-bold tracking-tight text-foreground">
+            Mustaqil
+          </span>
+          <span className="mt-1 text-[9px] font-mono uppercase tracking-[0.24em] text-muted-foreground">
+            prep
+          </span>
+        </span>
+      )}
+    </span>
   );
 }

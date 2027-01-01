@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AuthProvider } from "@/components/AuthProvider";
+import { Preloader } from "@/components/Preloader";
 
 import en from "@/messages/en.json";
 import ru from "@/messages/ru.json";
@@ -39,6 +40,7 @@ export default async function LocaleLayout({
     <ThemeProvider>
       <Providers locale={resolvedLocale} messages={messagesByLocale[resolvedLocale]}>
         <AuthProvider>
+          <Preloader />
           <Header />
           <main className="flex-1 relative z-10 min-h-[calc(100vh-4rem)]">{children}</main>
           <Footer />

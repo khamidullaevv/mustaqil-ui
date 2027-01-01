@@ -2,11 +2,13 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useRouter, usePathname } from "next/navigation";
 import { useT } from "@/components/useT";
 import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/Reveal";
+import { localeFromPathname, withLocale } from "@/lib/locale-path";
 
 const SUBJECTS = [
   { id: "math", title: "Mathematics", icon: <div className="w-6 h-6 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-sm">∑</div> },
@@ -52,6 +54,9 @@ const QUESTIONS: Record<string, { q: string; options: string[]; answer: number }
 
 export function QuickTest() {
   const t = useT();
+  const router = useRouter();
+  const pathname = usePathname();
+  const locale = localeFromPathname(pathname);
   const [stage, setStage] = useState<"subject" | "question" | "result">("subject");
   const [subject, setSubject] = useState<string | null>(null);
   const [qIndex, setQIndex] = useState(0);
@@ -98,23 +103,10 @@ export function QuickTest() {
     return () => window.removeEventListener("keydown", handleKey);
   }, [stage, answered, handleSelect, handleNext]);
 
-  const restart = () => {
-    setStage("subject");
-    setSubject(null);
-    setQIndex(0);
-    setSelected(null);
-    setAnswered(false);
-    setScore(0);
-  };
-
   return (
-    <section className="relative z-10 flex-1" aria-live="polite">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-4 order-first lg:order-last">
-            <Reveal className="relative rounded-[24px] border border-border bg-card p-6 shadow-sm">
-              <div className="relative">
-              <div className="flex items-center justify-between mb-4">
+    <Reveal className="relative rounded-[24px] border border-border bg-card p-4 shadow-[0_28px_70px_-32px_rgba(11,11,11,0.45)] sm:p-6">
+      <div className="relative" aria-live="polite">
+              <div className="mb-4 flex items-center justify-between gap-3">
                 <h3 className="text-sm font-bold tracking-tight text-foreground">{t("quickTest.title")}</h3>
                 <p className="text-[10px] font-mono uppercase text-muted-foreground">{t("quickTest.keyboard")}</p>
               </div>
@@ -129,18 +121,21 @@ export function QuickTest() {
                     className="space-y-3"
                   >
                     <p className="text-xs font-medium text-muted-foreground">{t("quickTest.chooseSubject")}</p>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                       {SUBJECTS.map((s) => (
                         <button
                           key={s.id}
+                          type="button"
                           onClick={() => {
                             setSubject(s.id);
                             setStage("question");
                           }}
-                          className="flex flex-col items-center justify-center gap-2 p-3 min-w-0 rounded-xl border border-border bg-background text-sm font-medium text-foreground transition-all hover:border-accent hover:text-accent hover:shadow-sm"
+                          className="flex min-h-[84px] min-w-0 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-background p-3 text-center transition-all hover:border-accent hover:text-accent hover:shadow-sm focus-visible:outline-accent"
                         >
                           {s.icon}
-                          <span className="leading-tight break-words">{s.title}</span>
+                          <span className="w-full min-w-0 break-words text-xs font-semibold leading-tight sm:text-sm">
+                            {s.title}
+                          </span>
                         </button>
                       ))}
                     </div>
@@ -215,22 +210,26 @@ export function QuickTest() {
                     </div>
                     <p className="text-xs text-muted-foreground">{t("quickTest.of", { count: 3 })}</p>
                     <div className="flex flex-col gap-2">
-                      <Link href="/register" className="text-sm font-medium text-accent hover:underline">
+                      <Link
+                        href={withLocale(locale, "/register")}
+                        className="text-sm font-medium text-accent hover:underline"
+                      >
                         {t("quickTest.registerLink")}
                       </Link>
-                      <Button variant="accent" size="sm" className="w-full" onClick={restart}>
+                      <Button
+                        variant="accent"
+                        size="sm"
+                        className="w-full"
+                        onClick={() => router.push(withLocale(locale, "/test"))}
+                      >
                         {t("quickTest.goToTest")}
                       </Button>
                     </div>
                   </motion.div>
                 )}
               </AnimatePresence>
-              </div>
-            </Reveal>
-          </div>
-        </div>
       </div>
-    </section>
+    </Reveal>
   );
 }
 

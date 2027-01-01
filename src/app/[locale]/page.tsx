@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { locales, type Locale } from "@/i18n";
-import { StudyBackdrop } from "@/components/StudyBackdrop";
-import { Preloader } from "@/components/Preloader";
+import { LiquidArchesBackdrop } from "@/components/landing/liquid-arches-backdrop";
 import { Hero } from "@/components/landing/Hero";
 import { StatsStrip } from "@/components/landing/StatsStrip";
 import { HowItWorks } from "@/components/landing/HowItWorks";
@@ -26,9 +25,8 @@ export default async function LandingPage({
   }
 
   return (
-    <div className="relative z-10 min-h-screen overflow-x-hidden">
-      <StudyBackdrop />
-      <Preloader />
+    <div className="relative z-10 min-h-screen overflow-x-clip">
+      <LiquidArchesBackdrop />
       <Hero />
       <StatsStrip />
       <HowItWorks />

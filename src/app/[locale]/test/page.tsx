@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { useT } from "@/components/useT";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 import { useAppToast } from "@/components/ui/Toaster";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/landing/SectionHeader";
+import { StudyBackdrop } from "@/components/StudyBackdrop";
 import { Check, ArrowRight, AlertCircle } from "lucide-react";
+import { localeFromPathname, withLocale } from "@/lib/locale-path";
 
 const QUESTIONS = [
   {
@@ -30,6 +32,8 @@ const QUESTIONS = [
 export default function TestPage() {
   const t = useT();
   const router = useRouter();
+  const pathname = usePathname();
+  const locale = localeFromPathname(pathname);
   const toast = useAppToast();
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -57,11 +61,7 @@ export default function TestPage() {
   const handleNext = () => {
     if (!answered) return;
     if (isLast) {
-      setIndex(0);
-      setSelected(null);
-      setAnswered(false);
-      setScore(0);
-      setShowCorrect(false);
+      router.push(withLocale(locale, "/dashboard"));
     } else {
       setIndex((i) => i + 1);
       setSelected(null);
@@ -71,8 +71,9 @@ export default function TestPage() {
   };
 
   return (
-    <section className="min-h-screen relative z-10 overflow-x-hidden">
-      <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
+    <section className="min-h-screen relative z-10 overflow-x-clip">
+      <StudyBackdrop />
+      <div className="relative z-10 mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={t("app.test")}
           title={t("test.title")}
@@ -83,7 +84,9 @@ export default function TestPage() {
             <span className="text-[10px] font-mono uppercase text-muted-foreground">
               {t("test.question")} {index + 1} {t("test.of")} {QUESTIONS.length}
             </span>
-            <span className="text-xs font-mono text-muted-foreground">Score: {score}</span>
+            <span className="text-xs font-mono text-muted-foreground">
+              {t("test.score")}: {score}
+            </span>
           </div>
           <div className="h-1 w-full rounded-full bg-border overflow-hidden mb-6">
             <div className="h-full bg-accent rounded-full" style={{ width: `${((index + 1) / QUESTIONS.length) * 100}%` }} />
@@ -152,7 +155,11 @@ export default function TestPage() {
             <p className="mt-1 text-sm text-muted-foreground">
               {t("test.score")} {score} / {QUESTIONS.length}
             </p>
-            <Button variant="outline" onClick={() => router.push("/dashboard")} className="mt-4 w-full sm:w-auto">
+            <Button
+              variant="outline"
+              onClick={() => router.push(withLocale(locale, "/dashboard"))}
+              className="mt-4 w-full sm:w-auto"
+            >
               {t("app.back")}
             </Button>
           </div>

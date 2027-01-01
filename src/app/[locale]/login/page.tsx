@@ -3,16 +3,19 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useT } from "@/components/useT";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useAppToast } from "@/components/ui/Toaster";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/landing/SectionHeader";
 import { Mail, Lock, AlertCircle } from "lucide-react";
-import { api } from "@/lib/api";
+import { api, setToken } from "@/lib/api";
+import { localeFromPathname, withLocale } from "@/lib/locale-path";
 
 export default function LoginPage() {
   const t = useT();
   const router = useRouter();
+  const pathname = usePathname();
+  const locale = localeFromPathname(pathname);
   const toast = useAppToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -29,9 +32,10 @@ export default function LoginPage() {
     }
     setLoading(true);
     try {
-      await api.login(email, password);
+      const res = await api.login(email, password);
+      setToken(res.token);
       toast.success(t("notifications.loginSuccess"));
-      router.push("/dashboard");
+      router.push(withLocale(locale, "/dashboard"));
     } catch {
       setError(t("login.invalidCredentials"));
       toast.error(t("login.invalidCredentials"));
@@ -93,11 +97,17 @@ export default function LoginPage() {
             {t("login.cta")}
           </Button>
           <p className="text-xs text-muted-foreground text-center">
-            {t("login.noAccount")} <Link href="/register" className="text-accent font-medium hover:underline">{t("login.registerLink")}</Link>
+            {t("login.noAccount")}{" "}
+            <Link href={withLocale(locale, "/register")} className="text-accent font-medium hover:underline">
+              {t("login.registerLink")}
+            </Link>
           </p>
         </form>
         <p className="mt-8 text-xs text-muted-foreground text-center">
-          {t("app.back")} <Link href="/" className="text-accent font-medium hover:underline">{t("app.home")}</Link>
+          {t("app.back")}{" "}
+          <Link href={withLocale(locale, "/")} className="text-accent font-medium hover:underline">
+            {t("app.home")}
+          </Link>
         </p>
       </div>
     </section>
