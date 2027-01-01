@@ -12,7 +12,6 @@
   --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --radius: 0.625rem;
-    /* Liquid arches backdrop — LIGHT */
   --arch-base-1: #f7f6f2;
   --arch-base-2: #efece4;
   --arch-body-1: rgba(255, 255, 255, 0.72);
@@ -25,6 +24,18 @@
   --arch-core-2: rgba(255, 176, 146, 0.14);
   --arch-shadow: rgba(80, 40, 25, 0.12);
   --arch-blend: multiply;
+  --arch-base-1: #070707;
+  --arch-base-2: #0e0b0a;
+  --arch-body-1: rgba(24, 16, 14, 0.82);
+  --arch-body-2: rgba(255, 90, 54, 0.24);
+  --arch-body-3: rgba(255, 140, 90, 0.12);
+  --arch-rim-1: #ff5a36;
+  --arch-rim-2: #ff9a6c;
+  --arch-rim-3: #ffe0c8;
+  --arch-core-1: rgba(255, 90, 54, 0.42);
+  --arch-core-2: rgba(255, 190, 120, 0.2);
+  --arch-shadow: rgba(0, 0, 0, 0.65);
+  --arch-blend: screen;
 }
 
 .dark {
