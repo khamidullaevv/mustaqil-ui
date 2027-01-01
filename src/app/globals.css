@@ -94,3 +94,38 @@ hr {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+@keyframes arch-breathe {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(0, -14px, 0) rotate(1.2deg) scale(1.015); }
+}
+
+@keyframes arch-sheen {
+  0% { transform: translateX(-14%) translateY(4%) rotate(-6deg); opacity: 0.55; }
+  50% { transform: translateX(14%) translateY(-6%) rotate(6deg); opacity: 0.9; }
+  100% { transform: translateX(-14%) translateY(4%) rotate(-6deg); opacity: 0.55; }
+}
+
+@keyframes arch-rim-flow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -240; }
+}
+
+.arch-anim {
+  animation: arch-breathe var(--dur, 14s) ease-in-out var(--delay, 0s) infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.arch-sheen-anim {
+  animation: arch-sheen var(--dur, 10s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+  .arch-anim { animation-duration: 22s; }
+  .arch-sheen-anim { animation-duration: 16s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-anim, .arch-sheen-anim { animation: none !important; }
+}
