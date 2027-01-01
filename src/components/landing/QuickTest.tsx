@@ -104,7 +104,7 @@ export function QuickTest() {
   }, [stage, answered, handleSelect, handleNext]);
 
   return (
-    <Reveal className="relative rounded-[24px] border border-border bg-card p-4 shadow-[0_28px_70px_-32px_rgba(11,11,11,0.45)] sm:p-6">
+    <Reveal className="relative rounded-[24px] border border-border bg-card p-4 shadow-[0_16px_40px_-24px_rgba(11,11,11,0.4)] sm:p-6">
       <div className="relative" aria-live="polite">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <h3 className="text-sm font-bold tracking-tight text-foreground">{t("quickTest.title")}</h3>
@@ -154,8 +154,11 @@ export function QuickTest() {
                       <span className="text-[10px] font-mono uppercase text-muted-foreground">
                         {t("quickTest.question", { current: qIndex + 1 })}
                       </span>
-                      <div className="h-1 w-full rounded-full bg-border overflow-hidden">
-                        <div className="h-full bg-accent rounded-full" style={{ width: `${((qIndex + 1) / 3) * 100}%` }} />
+                      <div className="h-1 w-full overflow-hidden rounded-full bg-border">
+                        <div
+                          className="h-full w-full origin-left rounded-full bg-accent transition-transform duration-300 ease-out"
+                          style={{ transform: `scaleX(${(qIndex + 1) / 3})` }}
+                        />
                       </div>
                     </div>
                     <p className="text-sm font-medium text-foreground leading-snug">{current.q}</p>

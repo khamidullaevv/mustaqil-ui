@@ -1,60 +1,45 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { useTheme } from "@/components/ThemeProvider";
 
 export function Preloader() {
-  const { mounted } = useTheme();
-  const prefersReducedMotion = useReducedMotion();
-  const [show, setShow] = useState(!prefersReducedMotion);
+  const [show, setShow] = useState(true);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
-    const timer = setTimeout(() => setShow(false), 1000);
-    return () => clearTimeout(timer);
-  }, [prefersReducedMotion]);
-
-  if (!mounted || prefersReducedMotion) {
-    return null;
-  }
+    const timer = window.setTimeout(() => setShow(false), 950);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <AnimatePresence>
       {show && (
         <motion.div
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0, height: 0 }}
-          transition={{ duration: 0.5 }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background"
+          key="preloader"
+          initial={{ opacity: 1, y: 0 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: "-100%" }}
+          transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+          className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-background"
+          aria-hidden="true"
         >
-          <div className="flex items-center gap-2 mb-6">
-            <div className="relative w-6 h-6">
-              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-accent-foreground text-[10px] font-mono font-bold shadow-[0_0_12px_rgba(255,77,46,0.5)]">
-                M
-              </div>
-            </div>
-            <motion.span
-              className="text-xl font-bold tracking-tight"
-              whileHover={{ scale: 1.05 }}
-            >
-              Mustaqil
-            </motion.span>
+          <div className="mb-6 flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-accent text-base font-black text-accent-foreground shadow-[0_8px_24px_-8px_rgba(255,77,46,0.7)]">
+              M
+            </span>
+            <span className="text-2xl font-bold tracking-tight text-foreground">Mustaqil</span>
           </div>
-          <div className="w-full max-w-xs h-1 rounded-full bg-border overflow-hidden">
+
+          <div className="h-[3px] w-56 overflow-hidden rounded-full bg-border">
             <motion.div
-              className="h-full bg-accent rounded-full"
-              initial={{ width: 0 }}
-              animate={{ width: "100%" }}
-              transition={{ duration: 1, ease: "easeInOut" }}
+              className="h-full w-full origin-left rounded-full bg-accent"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
             />
           </div>
-          <motion.div
-            className="mt-4 w-2 h-2 rounded-full bg-accent shadow-[0_0_12px_rgba(255,77,46,0.6)]"
-            animate={{ y: [0, -8, 0] }}
-            transition={{ repeat: Infinity, duration: 1, ease: "easeInOut" }}
-          />
+
+          <span className="mt-4 h-2 w-2 rounded-full bg-accent" />
         </motion.div>
       )}
     </AnimatePresence>

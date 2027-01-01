@@ -129,9 +129,9 @@ export default function ProgressPage() {
                       </div>
                       <div className="h-2.5 overflow-hidden rounded-full bg-border/70">
                         <motion.div
-                          className="h-full rounded-full bg-gradient-to-r from-accent/60 to-accent"
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${pct}%` }}
+                          className="h-full w-full origin-left rounded-full bg-gradient-to-r from-accent/60 to-accent"
+                          initial={{ scaleX: 0 }}
+                          whileInView={{ scaleX: pct / 100 }}
                           viewport={{ once: true, amount: 0.6 }}
                           transition={{ duration: 0.9, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                         />

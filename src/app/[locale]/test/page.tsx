@@ -88,8 +88,11 @@ export default function TestPage() {
               {t("test.score")}: {score}
             </span>
           </div>
-          <div className="h-1 w-full rounded-full bg-border overflow-hidden mb-6">
-            <div className="h-full bg-accent rounded-full" style={{ width: `${((index + 1) / QUESTIONS.length) * 100}%` }} />
+          <div className="mb-6 h-1 w-full overflow-hidden rounded-full bg-border">
+            <div
+              className="h-full w-full origin-left rounded-full bg-accent transition-transform duration-300 ease-out"
+              style={{ transform: `scaleX(${(index + 1) / QUESTIONS.length})` }}
+            />
           </div>
 
           {answered ? (

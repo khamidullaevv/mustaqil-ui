@@ -88,7 +88,7 @@ export default async function SubjectsPage({
             <Link
               key={item.title}
               href={item.href}
-              className="group rounded-[24px] border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_24px_60px_-28px_rgba(255,77,46,0.45)]"
+              className="group rounded-[24px] border border-border bg-card p-5 shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:border-accent/50"
             >
               <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border border-border bg-background text-lg text-accent transition-colors group-hover:border-accent/40">
                 {item.icon}

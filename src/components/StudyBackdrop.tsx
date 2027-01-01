@@ -3,26 +3,52 @@
 import { useEffect, useState } from "react";
 import { useScroll, useTransform, useReducedMotion, motion } from "framer-motion";
 
-export function StudyBackdrop() {
-  const { scrollY } = useScroll();
-  const prefersReducedMotion = useReducedMotion();
-  const [cursor, setCursor] = useState({ x: -9999, y: -9999 });
-  const wx = useTransform(scrollY, [0, 2000], [-40, 40]);
-  const wy = useTransform(scrollY, [0, 2000], [-20, 20]);
+/** Isolated cursor glow: own state + listener so pointer moves never re-render the rest of the backdrop. */
+function CursorSpotlight() {
+  const [pos, setPos] = useState({ x: -9999, y: -9999 });
 
   useEffect(() => {
-    let ticking = false;
+    let raf = 0;
+    let tx = -9999;
+    let ty = -9999;
     const onMove = (e: MouseEvent) => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        setCursor({ x: e.clientX, y: e.clientY });
-        ticking = false;
+      tx = e.clientX;
+      ty = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        setPos({ x: tx, y: ty });
+        raf = 0;
       });
     };
     window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
+
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute left-0 top-0 h-[420px] w-[420px] rounded-full"
+      style={{
+        pointerEvents: "none",
+        background: "radial-gradient(circle, var(--spotlight) 0%, transparent 65%)",
+        transform: `translate(${pos.x}px, ${pos.y}px) translate(-50%, -50%)`,
+      }}
+    />
+  );
+}
+
+export function StudyBackdrop() {
+  const { scrollY } = useScroll();
+  const prefersReducedMotion = useReducedMotion();
+  const wx = useTransform(scrollY, [0, 2000], [-40, 40]);
+  const wy = useTransform(scrollY, [0, 2000], [-20, 20]);
+
+  const curveAnim = prefersReducedMotion
+    ? undefined
+    : "grow 7s ease-in-out 1 both";
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
@@ -52,9 +78,7 @@ export function StudyBackdrop() {
           strokeWidth="2"
           strokeDasharray="1000"
           strokeDashoffset="1000"
-          style={{
-            animation: prefersReducedMotion ? "none" : "grow 6s ease-in-out infinite",
-          }}
+          style={{ animation: curveAnim }}
         />
         <path
           d="M 0 480 C 400 70 800 830 1000 650"
@@ -63,9 +87,7 @@ export function StudyBackdrop() {
           strokeWidth="1.5"
           strokeDasharray="800"
           strokeDashoffset="800"
-          style={{
-            animation: prefersReducedMotion ? "none" : "grow 9s ease-in-out infinite reverse",
-          }}
+          style={{ animation: curveAnim, animationDelay: "0.8s" }}
         />
         <path
           d="M 100 700 C 500 120 900 980 1000 720"
@@ -74,9 +96,7 @@ export function StudyBackdrop() {
           strokeWidth="1"
           strokeDasharray="900"
           strokeDashoffset="900"
-          style={{
-            animation: prefersReducedMotion ? "none" : "grow 7.5s ease-in-out infinite",
-          }}
+          style={{ animation: curveAnim, animationDelay: "1.6s" }}
         />
         <style>{`@keyframes grow { to { stroke-dashoffset: 0; } }`}</style>
       </svg>
@@ -93,15 +113,7 @@ export function StudyBackdrop() {
         MASTERY
       </motion.div>
 
-      <div
-        className="absolute left-0 top-0 h-[520px] w-[520px] rounded-full blur-3xl"
-        style={{
-          pointerEvents: "none",
-          background:
-            "radial-gradient(circle, var(--spotlight) 0%, transparent 65%)",
-          transform: `translate(${cursor.x}px, ${cursor.y}px) translate(-50%, -50%)`,
-        }}
-      />
+      <CursorSpotlight />
     </div>
   );
 }

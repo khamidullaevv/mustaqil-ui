@@ -59,7 +59,6 @@ export function Hero() {
   const router = useRouter();
   const pathname = usePathname();
   const locale = localeFromPathname(pathname);
-  const prefersReducedMotion = useReducedMotion();
 
   return (
     <section className="relative z-10 overflow-hidden">
@@ -67,26 +66,22 @@ export function Hero() {
         <div className="grid gap-12 lg:grid-cols-2 items-start">
           <div className="lg:pr-8">
             <div className="relative z-10 mb-6">
-              <motion.div
-                className="absolute -top-20 -left-4 w-64 h-64 rounded-full border border-accent/20 opacity-40 blur-[60px]"
-                animate={{ x: [0, 40, 0], y: [0, -30, 0] }}
-                transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
-                style={{ display: prefersReducedMotion ? "none" : undefined }}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-20 -left-10 h-56 w-56 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle, var(--spotlight) 0%, transparent 70%)",
+                }}
               />
-              <svg
-                className="absolute -top-16 -left-2 w-32 h-32 opacity-30"
-                style={{ display: prefersReducedMotion ? "none" : undefined }}
-              >
+              <svg aria-hidden="true" className="absolute -top-16 -left-2 h-32 w-32 opacity-30">
                 <path
                   d="M 20 16 Q 60 -40 120 20 T 220 16"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.5"
-                  strokeDasharray="400"
-                  strokeDashoffset="400"
-                  style={{ animation: "arc 4s ease-in-out infinite" }}
+                  strokeLinecap="round"
                 />
-                <style>{`@keyframes arc { to { stroke-dashoffset: 0; } }`}</style>
               </svg>
               <Reveal delay={0}>
                 <span className="inline-block px-2.5 py-1 rounded-full border border-border bg-card text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground">

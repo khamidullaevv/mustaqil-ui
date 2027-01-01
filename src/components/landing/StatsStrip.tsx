@@ -46,16 +46,18 @@ export function StatsStrip() {
             </span>
             <h3 className="text-sm font-bold text-foreground">{t("app.weeklyActivity")}</h3>
           </div>
-          <div className="flex h-24 items-end gap-1.5 sm:gap-2.5" role="img" aria-label={t("app.weeklyActivity")}>
+          <div className="flex h-24 items-stretch gap-1.5 sm:gap-2.5" role="img" aria-label={t("app.weeklyActivity")}>
             {WEEK.map((v, i) => (
-              <motion.div
-                key={i}
-                className="flex-1 rounded-t-md bg-gradient-to-t from-accent/70 to-accent"
-                initial={{ height: 0 }}
-                whileInView={{ height: `${v}%` }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ delay: i * 0.06, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              />
+              <div key={i} className="flex h-full min-w-0 flex-1 items-end">
+                <motion.div
+                  className="w-full origin-bottom rounded-t-md bg-gradient-to-t from-accent/70 to-accent"
+                  style={{ height: `${v}%` }}
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ delay: i * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </div>
             ))}
           </div>
         </Reveal>

@@ -99,14 +99,14 @@ hr {
   outline-offset: 2px;
 }
 @keyframes arch-breathe {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  50% { transform: translate3d(0, -14px, 0) rotate(1.2deg) scale(1.015); }
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(0.8deg); }
 }
 
 @keyframes arch-sheen {
-  0% { transform: translateX(-14%) translateY(4%) rotate(-6deg); opacity: 0.55; }
-  50% { transform: translateX(14%) translateY(-6%) rotate(6deg); opacity: 0.9; }
-  100% { transform: translateX(-14%) translateY(4%) rotate(-6deg); opacity: 0.55; }
+  0% { transform: translateX(-10%); opacity: 0.35; }
+  50% { transform: translateX(10%); opacity: 0.7; }
+  100% { transform: translateX(-10%); opacity: 0.35; }
 }
 
 @keyframes arch-rim-flow {
@@ -125,11 +125,20 @@ hr {
   will-change: transform, opacity;
 }
 
-@media (max-width: 768px) {
-  .arch-anim { animation-duration: 22s; }
-  .arch-sheen-anim { animation-duration: 16s; }
+/* Mobile: stop the infinite backdrop animations entirely for smooth scroll */
+@media (max-width: 767px) {
+  .arch-anim,
+  .arch-sheen-anim {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-anim, .arch-sheen-anim { animation: none !important; }
+  .arch-anim,
+  .arch-sheen-anim {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

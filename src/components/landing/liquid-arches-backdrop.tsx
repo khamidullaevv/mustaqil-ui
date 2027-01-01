@@ -1,7 +1,5 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-
 const ARCHES = [
   { x: 150, y: 70, w: 270, h: 760, r: 135, dur: '14s', delay: '0s', sheenDur: '9s', sheenDelay: '0s', tilt: -4 },
   { x: 440, y: 40, w: 290, h: 820, r: 145, dur: '17s', delay: '-2s', sheenDur: '11s', sheenDelay: '-3s', tilt: 3 },
@@ -10,68 +8,30 @@ const ARCHES = [
 ];
 
 export function LiquidArchesBackdrop() {
-  const wrapRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-
-    let raf = 0;
-    let tx = 0, ty = 0, cx = 0, cy = 0;
-
-    const onMove = (e: PointerEvent) => {
-      tx = (e.clientX / window.innerWidth - 0.5) * 2;
-      ty = (e.clientY / window.innerHeight - 0.5) * 2;
-    };
-
-    const tick = () => {
-      cx += (tx - cx) * 0.05;
-      cy += (ty - cy) * 0.05;
-      el.style.setProperty('--px', cx.toFixed(3));
-      el.style.setProperty('--py', cy.toFixed(3));
-      raf = requestAnimationFrame(tick);
-    };
-
-    window.addEventListener('pointermove', onMove, { passive: true });
-    raf = requestAnimationFrame(tick);
-
-    return () => {
-      window.removeEventListener('pointermove', onMove);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
   return (
     <div
-      ref={wrapRef}
       aria-hidden
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, var(--arch-base-1) 0%, var(--arch-base-2) 100%)',
       }}
     >
-      {/* Мягкое фоновое свечение */}
+      {/* Soft static background glow (cheap radial gradients, no filters) */}
       <div
         className="absolute inset-0"
         style={{
           background:
             'radial-gradient(60% 50% at 50% 38%, var(--arch-core-1), transparent 70%), radial-gradient(45% 40% at 20% 80%, var(--arch-core-2), transparent 70%), radial-gradient(45% 40% at 82% 18%, var(--arch-core-2), transparent 70%)',
           opacity: 0.9,
-          transform: 'translate3d(calc(var(--px, 0) * 12px), calc(var(--py, 0) * 10px), 0)',
         }}
       />
 
-      {/* Слой жидких стеклянных арок */}
+      {/* Liquid glass arches — transform/opacity CSS animations only */}
       <svg
         className="absolute inset-0 h-full w-full"
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMid slice"
-        style={{
-          transform: 'translate3d(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -12px), 0) scale(1.03)',
-          transition: 'transform 120ms linear',
-        }}
+        style={{ transform: 'scale(1.03)' }}
       >
         <defs>
           {ARCHES.map((a, i) => (
@@ -101,26 +61,10 @@ export function LiquidArchesBackdrop() {
               </radialGradient>
 
               <clipPath id={`clip-${i}`}>
-                <rect
-                  x={a.x}
-                  y={a.y}
-                  width={a.w}
-                  height={a.h}
-                  rx={a.r}
-                  ry={a.r}
-                />
+                <rect x={a.x} y={a.y} width={a.w} height={a.h} rx={a.r} ry={a.r} />
               </clipPath>
             </g>
           ))}
-
-          {/* Мягкое свечение контуров (без тяжёлого blur на весь экран) */}
-          <filter id="arch-soft-glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="10" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
 
         {ARCHES.map((a, i) => (
@@ -136,7 +80,21 @@ export function LiquidArchesBackdrop() {
               } as React.CSSProperties
             }
           >
-            {/* Основное тело арки */}
+            {/* Cheap static outer glow: wide low-opacity stroke (no blur filter) */}
+            <rect
+              x={a.x}
+              y={a.y}
+              width={a.w}
+              height={a.h}
+              rx={a.r}
+              ry={a.r}
+              fill="none"
+              stroke="var(--arch-rim-2)"
+              strokeWidth="7"
+              opacity="0.16"
+            />
+
+            {/* Main arch body */}
             <rect
               x={a.x}
               y={a.y}
@@ -150,9 +108,9 @@ export function LiquidArchesBackdrop() {
               opacity="0.96"
             />
 
-            {/* Внутренние градиенты и блики внутри клипа */}
+            {/* Inner gradients and highlights clipped to the arch */}
             <g clipPath={`url(#clip-${i})`}>
-              {/* Глубокое ядро */}
+              {/* Deep core */}
               <rect
                 x={a.x}
                 y={a.y}
@@ -161,7 +119,7 @@ export function LiquidArchesBackdrop() {
                 fill={`url(#core-${i})`}
               />
 
-              {/* Внутренняя вторая оболочка (эффект толщины стекла) */}
+              {/* Second shell (glass thickness) */}
               <rect
                 x={a.x + 18}
                 y={a.y + 18}
@@ -175,7 +133,7 @@ export function LiquidArchesBackdrop() {
                 strokeWidth="1.4"
               />
 
-              {/* Внутреннее световое ребро */}
+              {/* Inner light edge */}
               <rect
                 x={a.x + 38}
                 y={a.y + 42}
@@ -189,7 +147,7 @@ export function LiquidArchesBackdrop() {
                 strokeWidth="1.2"
               />
 
-              {/* Бегущий блик-каустика */}
+              {/* Traveling sheen */}
               <g
                 className="arch-sheen-anim"
                 style={
@@ -209,7 +167,7 @@ export function LiquidArchesBackdrop() {
                 />
               </g>
 
-              {/* Нижний тёплый отсвет */}
+              {/* Warm bottom reflection */}
               <ellipse
                 cx={a.x + a.w * 0.52}
                 cy={a.y + a.h * 0.88}
@@ -219,26 +177,11 @@ export function LiquidArchesBackdrop() {
                 opacity="0.16"
               />
             </g>
-
-            {/* Внешний светящийся контур */}
-            <rect
-              x={a.x}
-              y={a.y}
-              width={a.w}
-              height={a.h}
-              rx={a.r}
-              ry={a.r}
-              fill="none"
-              stroke={`url(#rim-${i})`}
-              strokeWidth="1.6"
-              filter="url(#arch-soft-glow)"
-              opacity="0.85"
-            />
           </g>
         ))}
       </svg>
 
-      {/* Лёгкая виньетка для читаемости текста */}
+      {/* Light vignette for text readability */}
       <div
         className="absolute inset-0"
         style={{

@@ -1,7 +1,5 @@
 ﻿"use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { useRouter, usePathname } from "next/navigation";
 import { useT } from "@/components/useT";
 import { ArrowRight } from "lucide-react";
@@ -15,71 +13,47 @@ export function CtaBanner() {
   const router = useRouter();
   const pathname = usePathname();
   const locale = localeFromPathname(pathname);
-  const prefersReducedMotion = useReducedMotion();
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
-  const bannerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (prefersReducedMotion || !bannerRef.current) return;
-    let ticking = false;
-    const onMove = (e: MouseEvent) => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const rect = bannerRef.current!.getBoundingClientRect();
-        setCursor({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-        ticking = false;
-      });
-    };
-    const el = bannerRef.current;
-    el.addEventListener("mousemove", onMove);
-    return () => el.removeEventListener("mousemove", onMove);
-  }, [prefersReducedMotion]);
 
   return (
-    <section className="relative z-10 py-20 overflow-hidden" ref={bannerRef}>
+    <section className="relative z-10 overflow-hidden py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-[32px] border border-border bg-accent/5 p-8 md:p-12 overflow-hidden">
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="relative overflow-hidden rounded-[32px] border border-border bg-accent/5 p-8 md:p-12">
+          {/* Static concentric ripples (cheap, no animation) */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             {[1, 2, 3].map((i) => (
-              <motion.div
+              <div
                 key={i}
-                className="absolute top-1/2 left-1/2 rounded-full border border-accent/10"
+                className="absolute left-1/2 top-1/2 rounded-full border border-accent/10"
                 style={{
-                  top: "50%",
-                  left: "50%",
-                  transform: `translate(-50%, -50%) scale(${0.4 + i * 0.3})`,
+                  width: 320 + i * 180,
+                  height: 320 + i * 180,
+                  transform: "translate(-50%, -50%)",
                 }}
               />
             ))}
           </div>
 
-          {symbols.map((sym, i) => {
-            const tx = Math.sin(i) * 40 + cursor.x * 0.02;
-            const ty = Math.cos(i) * 30 + cursor.y * 0.02;
-            return (
-              <motion.span
-                key={sym}
-                className="absolute text-[40px] font-bold select-none text-accent/10 pointer-events-none"
-                style={{
-                  top: `${20 + i * 15}%`,
-                  left: `${10 + i * 18}%`,
-                  transform: prefersReducedMotion
-                    ? "none"
-                    : `translate(${tx}px, ${ty}px)`,
-                }}
-              >
-                {sym}
-              </motion.span>
-            );
-          })}
+          {/* Static floating study symbols */}
+          {symbols.map((sym, i) => (
+            <span
+              key={sym}
+              aria-hidden="true"
+              className="pointer-events-none absolute select-none text-[32px] font-bold text-accent/10 sm:text-[40px]"
+              style={{
+                top: `${14 + (i % 4) * 22}%`,
+                left: `${6 + i * 13}%`,
+              }}
+            >
+              {sym}
+            </span>
+          ))}
 
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="relative z-10 flex flex-col items-center justify-between gap-6 lg:flex-row">
             <div className="max-w-xl">
-              <span className="inline-block px-2 py-0.5 rounded-full border border-border bg-card text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
+              <span className="inline-block rounded-full border border-border bg-card px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
                 {t("app.appName")}
               </span>
-              <h2 className="mt-3 text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-foreground md:text-3xl">
                 {t("ctaBanner.title")}
               </h2>
               <p className="mt-3 text-sm text-muted-foreground">{t("ctaBanner.subtitle")}</p>
@@ -94,7 +68,7 @@ export function CtaBanner() {
               <Button
                 variant="accent"
                 size="lg"
-                className="group shadow-[0_10px_30px_-8px_rgba(255,77,46,0.55)]"
+                className="group shadow-[0_8px_24px_-10px_rgba(255,77,46,0.6)]"
                 onClick={() => router.push(withLocale(locale, "/register"))}
               >
                 {t("ctaBanner.cta")}

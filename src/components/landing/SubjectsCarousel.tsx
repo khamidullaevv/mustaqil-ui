@@ -18,26 +18,31 @@ export function SubjectsCarousel() {
   const t = useT();
   const [active, setActive] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(0);
+  const wheelLockRef = useRef(0);
 
+  // Stable controls (functional via ref) so listeners attach once.
   const goTo = useCallback((index: number) => {
-    setActive(((index % subjects.length) + subjects.length) % subjects.length);
+    const nextIndex = ((index % subjects.length) + subjects.length) % subjects.length;
+    activeRef.current = nextIndex;
+    setActive(nextIndex);
   }, []);
 
-  const prev = useCallback(() => goTo(active - 1), [active, goTo]);
-  const next = useCallback(() => goTo(active + 1), [active, goTo]);
+  const prev = useCallback(() => goTo(activeRef.current - 1), [goTo]);
+  const next = useCallback(() => goTo(activeRef.current + 1), [goTo]);
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    let last = 0;
     const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
-      const now = Date.now();
-      if (now - last < 250) return;
-      last = now;
-      if (e.deltaY > 0) next();
-      else prev();
+      // Take over horizontal-dominant gestures only; let vertical page scroll pass.
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
+      const now = Date.now();
+      if (now - wheelLockRef.current < 280) return;
+      wheelLockRef.current = now;
+      if (e.deltaX > 0) next();
+      else prev();
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
@@ -45,8 +50,19 @@ export function SubjectsCarousel() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target?.isContentEditable) return;
+      if (document.querySelector('[role="dialog"]')) return;
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight * 0.9 && rect.bottom > window.innerHeight * 0.1;
+      if (!inView) return;
+      e.preventDefault();
       if (e.key === "ArrowLeft") prev();
-      if (e.key === "ArrowRight") next();
+      else next();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

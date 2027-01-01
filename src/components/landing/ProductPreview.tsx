@@ -50,15 +50,17 @@ const tabContents: Record<string, React.ReactNode> = {
   ),
   analytics: (
     <div className="flex items-center justify-center h-full p-4">
-      <div className="flex items-end gap-2 h-24 w-full max-w-xs">
+      <div className="flex h-24 w-full max-w-xs items-stretch gap-2">
         {[82, 64, 47, 91, 55, 73, 88].map((v, i) => (
-          <motion.div
-            key={i}
-            className="w-full bg-accent rounded-sm"
-            initial={{ height: 0 }}
-            animate={{ height: `${v}%` }}
-            transition={{ delay: i * 0.08, duration: 0.6 }}
-          />
+          <div key={i} className="flex h-full min-w-0 flex-1 items-end">
+            <motion.div
+              className="w-full origin-bottom rounded-sm bg-accent"
+              style={{ height: `${v}%` }}
+              initial={{ scaleY: 0 }}
+              animate={{ scaleY: 1 }}
+              transition={{ delay: i * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </div>
         ))}
       </div>
     </div>

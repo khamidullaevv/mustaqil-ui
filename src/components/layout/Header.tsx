@@ -70,8 +70,8 @@ export function Header() {
         className={[
           "pointer-events-auto mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full border py-2 pl-3 pr-2 transition-[background-color,box-shadow,border-color] duration-300 sm:pl-4 sm:pr-2.5",
           scrolled
-            ? "border-border bg-background/95 shadow-[0_12px_40px_-14px_rgba(11,11,11,0.35)]"
-            : "border-border/70 bg-background/75 shadow-[0_6px_28px_-14px_rgba(11,11,11,0.28)]",
+            ? "border-border bg-background/95 shadow-[0_10px_28px_-16px_rgba(11,11,11,0.35)]"
+            : "border-border/70 bg-background/75 shadow-[0_4px_18px_-12px_rgba(11,11,11,0.28)]",
         ].join(" ")}
       >
         <Link
@@ -151,7 +151,7 @@ export function Header() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -6, scale: 0.96 }}
                     transition={{ type: "spring", stiffness: 480, damping: 32 }}
-                    className="absolute right-0 z-40 mt-2 w-24 overflow-hidden rounded-2xl border border-border bg-card p-1.5 shadow-[0_18px_50px_-16px_rgba(11,11,11,0.45)]"
+                    className="absolute right-0 z-40 mt-2 w-24 overflow-hidden rounded-2xl border border-border bg-card p-1.5 shadow-[0_12px_32px_-16px_rgba(11,11,11,0.4)]"
                   >
                     {langs.map((lang) => {
                       const active = lang.code === locale;

@@ -1,6 +1,5 @@
 ﻿"use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { useT } from "@/components/useT";
 import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
@@ -14,7 +13,6 @@ const steps = [
 
 export function HowItWorks() {
   const t = useT();
-  const prefersReducedMotion = useReducedMotion();
 
   return (
     <section className="relative z-10 py-20">
@@ -25,32 +23,18 @@ export function HowItWorks() {
         />
         <div className="mt-16 relative grid lg:grid-cols-3 gap-8">
           <svg
-            className="absolute inset-0 w-full h-full -z-10 opacity-20"
-            style={{ display: prefersReducedMotion ? "none" : undefined }}
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 hidden h-full w-full opacity-20 motion-reduce:hidden lg:block"
           >
             <path
               d="M 60 40 Q 300 40 540 40 T 1020 40"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
-              strokeDasharray="20"
-              className="hidden lg:block"
+              strokeDasharray="2 14"
+              strokeLinecap="round"
             />
-            <motion.circle
-              cx="60"
-              cy="40"
-              r="3"
-              fill="currentColor"
-              className="hidden lg:block"
-              animate={{ cx: [60, 300, 540, 780, 1020] }}
-              transition={{
-                repeat: Infinity,
-                duration: 5,
-                ease: "linear",
-                times: [0, 0.25, 0.5, 0.75, 1],
-              }}
-            />
-            <style>{`@keyframes run { to { stroke-dashoffset: -1000; } }`}</style>
+            <circle cx="540" cy="40" r="3.5" fill="currentColor" />
           </svg>
           {steps.map((step, i) => (
             <Reveal key={step.num} delay={i * 0.08} className="rounded-[24px] border border-border bg-card p-6 text-center shadow-sm">

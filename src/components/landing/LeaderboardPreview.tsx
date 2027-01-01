@@ -84,7 +84,8 @@ export function LeaderboardPreview() {
           </Link>
         </div>
         <div className="rounded-[24px] border border-border bg-card shadow-sm overflow-hidden">
-          <table className="w-full text-left border-collapse">
+          <div className="overflow-x-auto">
+          <table className="w-full min-w-[520px] text-left border-collapse">
             <thead>
               <tr className="border-b border-border bg-background/50">
                 <th className="px-6 py-3 text-[10px] font-mono font-bold uppercase text-muted-foreground w-16">{t("leaderboardPreview.rank")}</th>
@@ -99,6 +100,7 @@ export function LeaderboardPreview() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
         <p className="mt-6 text-xs text-muted-foreground text-center hidden md:block">
           {t("app.learner")} • {t("leaderboardPreview.points")} • {t("leaderboardPreview.streak")}
